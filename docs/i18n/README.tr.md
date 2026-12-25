@@ -143,26 +143,6 @@ Milyonlarca aboneli YouTube kanallarının imza 3D ve hareketli grafik estetiği
 
 ---
 
-<!-- project-sponsor:start -->
-<a id="project-sponsor"></a>
-
-#### Sponsorlar (Upstream) · [Bu projeyi destekleyin ↗](https://telegram.me/CrazyKaomei)
-
-<table>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-renoise"></a><a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612"><img src="../readme/sponsors/renoise.png" alt="Renoise" width="64"><br><strong>Renoise</strong></a></td>
-<td><p>Gerçekçi görüntüler, yapay zekâ sunucular veya ürün reklamları mı lazım? Bir referans ya da fikir bırakın: en iyi yapay zekâ video modelleri tek abonelikte, tutarlı karakterlerle Renoise AI’da.</p><p>Cutting Room altyazı ve sesi web, mobil veya MCP ile Claude Code / Codex üzerinde dakikalar içinde otomatik kurgular — 1080p video saniyesi 0,033 $’dan başlar.</p><p>🔥 <strong>Advanced yıllık planda sınırlı süre %79 indirim — günde 1,40 $’ın altında, yeni üyelere popüler modellerde sınırsız üretim.</strong> <a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612">Sınırsız Üretim + %79 İndirimi Aç&nbsp;→</a></p></td>
-</tr>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-openspeaker"></a><a href="https://openspeaker.ai/?r=403259&amp;s=explainer"><img src="../readme/sponsors/openspeaker.png" alt="OpenSpeaker" width="64"><br><strong>OpenSpeaker</strong></a></td>
-<td><p>OpenSpeaker, içerik üreticileri ve yapay zekâ ajanları için geliştirilmiş uygun maliyetli çok sağlayıcılı bir yapay zekâ seslendirme ve ses API’sidir — tek bir birleşik API veya MCP sunucusu (Claude Code / Codex / Cursor) üzerinden ElevenLabs, MiniMax, Fish Audio, Vbee ve Edge seslerine yerleşik SRT altyazı hizalamasıyla erişin.</p><p>Aylık abonelik olmadan kullandıkça ödeyin — <strong>1,000,000 kredi için $5’dan başlayan fiyatlarla</strong>. <a href="https://openspeaker.ai/?r=403259&amp;s=explainer">OpenSpeaker ile Başlayın&nbsp;→</a></p></td>
-</tr>
-</table>
-
-<!-- project-sponsor:end -->
-
----
-
 <a id="quick-start"></a>
 
 ## Hızlı Başlangıç
@@ -1335,19 +1315,6 @@ Yes. All 132 templates support `16:9` (`1920×1080`) and `9:16` (`1080×1920`) u
 </details>
 
 ---
-
-<a id="community"></a>
-
-## Topluluk & Stil İstekleri
-
-Eklenmesini istediğiniz bir YouTube kanal tarzı mı var veya bu araçla bir video mu ürettiniz? **[Telegram Topluluğumuza](https://t.me/explainerskill)** katılın:
-
-- **Yeni stil iste**: Bir kanal veya referans video bağlantısı paylaşın — en çok istenenler kataloğa eklensin.
-- **Öne çık**: Ürettiğiniz videoyu paylaşın; seçilen çalışmalar bu README'de ve [X'te @AveryRunsAI](https://x.com/AveryRunsAI) hesabında yayınlansın.
-
-🔔 **Yeni eğitimler, 3D video iş akışları ve kanal büyütme ipuçları için X’te [@AveryRunsAI](https://x.com/AveryRunsAI) hesabını takip edin.**
-
-Karakter odaklı **2D çöp adam hikâye animasyonları** için **11.000+ ★** alan [**`doorlessai/stickman-video-director`**](https://github.com/doorlessai/stickman-video-director) ([Stickman Telegram](https://t.me/stickmanskill)) projemize göz atın.
 
 **SceneCode:** [https://scenecode.in](https://scenecode.in) · [@scenecode.in](https://instagram.com/scenecode.in)
 

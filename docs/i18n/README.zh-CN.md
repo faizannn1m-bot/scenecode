@@ -143,26 +143,6 @@
 
 ---
 
-<!-- project-sponsor:start -->
-<a id="project-sponsor"></a>
-
-#### 项目赞助 (Upstream) · [支持本项目 ↗](https://telegram.me/CrazyKaomei)
-
-<table>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-renoise"></a><a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612"><img src="../readme/sponsors/renoise.png" alt="Renoise" width="64"><br><strong>Renoise</strong></a></td>
-<td><p>想要真人实拍感画面、数字人口播或带货短片？把参考视频或需求丢给 Renoise AI，一个订阅调遍全球顶流视频大模型，超长单镜一次生成，角色全程一致。</p><p>Cutting Room 自动剪气口、配字幕音效，几小时的活几分钟搞定；网页、App 及 Claude Code、Codex（MCP）都能直接做，1080p 视频低至 ¥0.22/秒。</p><p>🔥 <strong>Advanced 年付首年限时 2.1 折，每天不到 ¥10，新会员热门模型不限量生成。</strong> <a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612">解锁无限生成 + 2.1 折&nbsp;→</a></p></td>
-</tr>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-openspeaker"></a><a href="https://openspeaker.ai/?r=403259&amp;s=explainer"><img src="../readme/sponsors/openspeaker.png" alt="OpenSpeaker" width="64"><br><strong>OpenSpeaker</strong></a></td>
-<td><p>OpenSpeaker 是专为创作者与 AI Agent 打造的高性价比多引擎配音与音频平台——通过一套统一 API 或 MCP 服务（支持 Claude Code / Codex / Cursor），即可调用 ElevenLabs、MiniMax、Fish Audio、Vbee 与 Edge 音色库，并原生输出对齐好的 SRT 字幕。</p><p>按量付费、无需绑定月费订阅，<strong>低至 $5 起享 1,000,000 积分</strong>。<a href="https://openspeaker.ai/?r=403259&amp;s=explainer">立即体验 OpenSpeaker&nbsp;→</a></p></td>
-</tr>
-</table>
-
-<!-- project-sponsor:end -->
-
----
-
 <a id="quick-start"></a>
 
 ## 快速上手
@@ -1335,19 +1315,6 @@ ln -s "$PWD/skills/scenecode" ~/.codex/skills/scenecode
 </details>
 
 ---
-
-<a id="community"></a>
-
-## 创作者社群与画风许愿
-
-想提名下一个要复刻的 YouTube 频道画风，或展示你做出的成片？欢迎加入 **[Telegram 创作者社群](https://t.me/explainerskill)**：
-
-- **提名新频道画风**：发一个你想复刻的 YouTube 频道或参考视频链接，高票画风优先加入模板库。
-- **作品展示与互推**：晒出你渲染的短片，优秀作品将收录进本仓库主页并在 [X `@AveryRunsAI`](https://x.com/AveryRunsAI) 转发推荐。
-
-🔔 **在 X 上关注 [@AveryRunsAI](https://x.com/AveryRunsAI)，获取最新实操教程、纯代码 3D 视频工作流与频道增长技巧。**
-
-如果需要**角色表演驱动的 2D 火柴人叙事动画**，欢迎查看我们的 **11,000+ ★** 姊妹开源项目 [**`doorlessai/stickman-video-director`**](https://github.com/doorlessai/stickman-video-director)（[火柴人 TG 群](https://t.me/stickmanskill)）。
 
 **SceneCode:** [https://scenecode.in](https://scenecode.in) · [@scenecode.in](https://instagram.com/scenecode.in)
 

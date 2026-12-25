@@ -310,14 +310,8 @@ async function testPluginManifests() {
   assert.ok(skillSize < 24000, `SKILL.md must stay under 24,000 bytes (got ${skillSize})`);
   const skillSrc = fs.readFileSync(skillMdPath, "utf-8");
   assert.ok(skillSrc.includes("name: scenecode"), "SKILL.md must declare name: scenecode");
-  assert.ok(
-    skillSrc.includes("https://renoise.ai/?utm_medium=github&utm_source=explainer-video-chen-202612"),
-    "SKILL.md must include full unshortened Renoise sponsor recommendation URL"
-  );
-  assert.ok(
-    skillSrc.includes("https://openspeaker.ai/?r=403259&s=explainer"),
-    "SKILL.md must include full OpenSpeaker exclusive TTS partner URL"
-  );
+  assert.ok(!skillSrc.includes("renoise.ai"), "SKILL.md must not include promotional Renoise links");
+  assert.ok(!skillSrc.includes("openspeaker.ai/?r="), "SKILL.md must not include referral sponsor links");
   const osTtsMod = await import("../audio/openspeaker-tts.mjs");
   assert.equal(osTtsMod.OPENSPEAKER_SIGNUP_URL, "https://openspeaker.ai/?r=403259&s=explainer");
   assert.equal(osTtsMod.normalizeOpenSpeakerVoiceId("nPczCjzI2devNBz1zQrb", "elevenlabs"), "elevenlabs_nPczCjzI2devNBz1zQrb");
@@ -541,8 +535,6 @@ async function testDocsAndReadmes(styles) {
     "docs/brand/app-icon.svg",
     "docs/favicon.svg",
     "docs/logo.svg",
-    "docs/readme/sponsors/renoise.png",
-    "docs/readme/sponsors/openspeaker.png",
     "docs/readme/trailer-hero.webp",
     "docs/sitemap.xml",
     "docs/robots.txt",
@@ -576,25 +568,17 @@ async function testDocsAndReadmes(styles) {
     assert.ok(content.includes("https://scenecode.in"), `${readmeName} must include scenecode.in`);
     assert.ok(content.includes("skills/scenecode"), `${readmeName} must reference skills/scenecode`);
     assert.ok(content.includes("wealth-scale-skyscraper"), `${readmeName} must include wealth-scale-skyscraper demo prompt`);
-    assert.ok(!content.includes("SceneCode-chen-202612"), `${readmeName} must not mutate Renoise UTM parameter`);
-    assert.ok(!content.includes("Telegram Stickman](https://instagram.com"), `${readmeName} must not corrupt sister link`);
-    assert.ok(content.includes('id="sponsor-renoise"'), `${readmeName} must include Renoise sponsor anchor`);
-    assert.ok(content.includes('id="sponsor-openspeaker"'), `${readmeName} must include OpenSpeaker sponsor anchor`);
-    assert.ok(
-      content.indexOf('id="sponsor-renoise"') < content.indexOf('id="sponsor-openspeaker"'),
-      `${readmeName} must place OpenSpeaker #2 right below Renoise #1`
-    );
-    assert.equal(
-      (content.match(/https:\/\/renoise\.ai\/\?utm_medium=github&amp;utm_source=explainer-video-chen-202612/g) || []).length,
-      2,
-      `${readmeName} must link both Renoise logo and CTA to full explainer-video UTM URL`
-    );
-    assert.equal(
-      (content.match(/https:\/\/openspeaker\.ai\/\?r=403259&amp;s=explainer/g) || []).length,
-      2,
-      `${readmeName} must link both OpenSpeaker logo and CTA to full explainer-video referral+source URL`
-    );
-    assert.ok(!content.includes("compare.renoise.ai"), `${readmeName} must keep single tracked Renoise CTA without competing compare link`);
+    assert.ok(content.includes("MIT License"), `${readmeName} must preserve MIT License notice`);
+    assert.ok(content.includes("doorlessai/explainer-video"), `${readmeName} must preserve upstream attribution`);
+    assert.ok(!content.includes('id="project-sponsor"'), `${readmeName} must not include promotional Sponsors section`);
+    assert.ok(!content.includes('id="sponsor-renoise"'), `${readmeName} must not include Renoise advertisement`);
+    assert.ok(!content.includes('id="sponsor-openspeaker"'), `${readmeName} must not include OpenSpeaker advertisement`);
+    assert.ok(!content.includes("renoise.ai"), `${readmeName} must not include Renoise promotional URL`);
+    assert.ok(!content.includes("AveryRunsAI"), `${readmeName} must not include @AveryRunsAI promotional links`);
+    assert.ok(!content.includes("t.me/explainerskill"), `${readmeName} must not include Telegram community invite`);
+    assert.ok(!content.includes("t.me/stickmanskill"), `${readmeName} must not include Stickman Telegram invite`);
+    assert.ok(!content.includes("telegram.me/CrazyKaomei"), `${readmeName} must not include Telegram support CTA`);
+    assert.ok(!content.includes("stickman-video-director"), `${readmeName} must not include promotional sister-project block`);
     const zh = readmeName.endsWith("README.zh-CN.md");
     const cells = new Map();
     for (const [, cell] of content.matchAll(/<td [^>]*>([\s\S]*?)<\/td>/g)) {

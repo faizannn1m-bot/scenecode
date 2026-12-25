@@ -129,22 +129,11 @@ function buildStationBlocks(locale, stations, docsRel, repoRel) {
   return stationBlocks;
 }
 
-function buildSponsorBlock(pack, docsRel) {
-  if (!pack.sponsorRenoiseHtml) return "";
-  const sponsorUrlHtml = "https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612";
-  const openSpeakerUrlHtml = "https://openspeaker.ai/?r=403259&amp;s=explainer";
-  const openSpeakerRow = pack.sponsorOpenSpeakerHtml
-    ? `\n<tr>\n<td width="140" align="center" valign="middle"><a id="sponsor-openspeaker"></a><a href="${openSpeakerUrlHtml}"><img src="${docsRel}readme/sponsors/openspeaker.png" alt="OpenSpeaker" width="64"><br><strong>OpenSpeaker</strong></a></td>\n<td>${pack.sponsorOpenSpeakerHtml}</td>\n</tr>`
-    : "";
-  return `<!-- project-sponsor:start -->\n<a id="project-sponsor"></a>\n\n#### ${pack.sponsorHeading} (Upstream) · [${pack.sponsorSupportCta}](https://telegram.me/CrazyKaomei)\n\n<table>\n<tr>\n<td width="140" align="center" valign="middle"><a id="sponsor-renoise"></a><a href="${sponsorUrlHtml}"><img src="${docsRel}readme/sponsors/renoise.png" alt="Renoise" width="64"><br><strong>Renoise</strong></a></td>\n<td>${pack.sponsorRenoiseHtml}</td>\n</tr>${openSpeakerRow}\n</table>\n\n<!-- project-sponsor:end -->\n\n---\n\n`;
-}
-
 function buildEnglishReadme(styles, stations) {
   const pack = README_PACKS.en;
   const byId = new Map(styles.map((s) => [s.id, s]));
   const featured = README_TOP12_IDS.map((id) => byId.get(id)).filter(Boolean);
   const featuredGrid = buildStyleGrid(featured, "en", "docs/", "");
-  const sponsorBlock = buildSponsorBlock(pack, "docs/");
   const stationBlocks = buildStationBlocks("en", stations, "docs/", "");
   const faqBlocks = pack.faqs
     .map(([q, a], idx) => `<details${idx < 2 ? " open" : ""}>\n<summary><b>${q}</b></summary>\n\n${a}\n\n</details>`)
@@ -298,7 +287,7 @@ ${pack.featuredQuote}
 ${featuredGrid}
 ---
 
-${sponsorBlock}<a id="styles"></a>
+<a id="styles"></a>
 
 ## Complete Style Catalogue — ${styles.length} Templates Across ${stations.length} Collections
 
@@ -413,14 +402,6 @@ ${faqBlocks}
 - **Instagram**: [@scenecode.in](https://instagram.com/scenecode.in)
 - **Tagline**: *Code it. Animate it. Tell stories.*
 
-<a id="community"></a>
-
-### Upstream Community & Ecosystem
-
-${pack.communityBody}
-
-${pack.sisterText}
-
 ### Licence & Upstream Attribution
 Released under the **[MIT License](LICENSE)**.
 
@@ -445,8 +426,6 @@ function buildLocaleReadme(locale, styles, stations) {
     featured.length > 0
       ? `${pack.featuredHeading}\n\n${pack.featuredQuote}\n\n` + buildStyleGrid(featured, locale, docsRel, repoRel) + `---\n\n`
       : "";
-
-  const sponsorBlock = buildSponsorBlock(pack, docsRel);
 
   const stationBlocks = buildStationBlocks(locale, stations, docsRel, repoRel);
 
@@ -500,7 +479,7 @@ ${pack.whyTable}
 
 ---
 
-${featuredBlock}${sponsorBlock}<a id="quick-start"></a>
+${featuredBlock}<a id="quick-start"></a>
 
 ${pack.quickHeading}
 
@@ -571,14 +550,6 @@ ${pack.faqHeading}
 ${faqBlocks}
 
 ---
-
-<a id="community"></a>
-
-${pack.communityHeading}
-
-${pack.communityBody}
-
-${pack.sisterText}
 
 **SceneCode:** [https://scenecode.in](https://scenecode.in) · [@scenecode.in](https://instagram.com/scenecode.in)
 

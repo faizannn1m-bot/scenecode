@@ -464,14 +464,6 @@ Output: Professionally rendered 1920×1080 MP4, 16:9, with audio normalized to -
       [" ", "Narrative Blueprints", "Expanded multi-beat story blueprints for investigative, macro scale, and product launch films"],
       [" ", "Browser Timeline", "Interactive beat scrubber and camera curve inspector inside the local studio"],
     ],
-    communityHeading: "## Community & Style Requests",
-    communityBody: `Want a specific YouTube channel's visual style added next, or built a video with this skill? Join our **[Telegram Community](https://t.me/explainerskill)**:
-
-- **Request a YouTube Style**: Drop a channel or reference video link + your niche — top community picks get built into the catalog next.
-- **Get Featured**: Share a clip you rendered to get showcased in this README and on [@AveryRunsAI on X](https://x.com/AveryRunsAI).
-
-🔔 **Follow [@AveryRunsAI](https://x.com/AveryRunsAI) on X for step-by-step tutorials, pure-code 3D video workflows, and faceless channel growth tips.**`,
-    sisterText: "Need **character-led 2D stick-figure storytelling** instead of 3D & motion graphics? Explore our **11,000+ ★** sister project [**`doorlessai/stickman-video-director`**](https://github.com/doorlessai/stickman-video-director) ([Stickman Telegram](https://t.me/stickmanskill)).",
     licenseHeading: "## Licence & Attribution",
     licenseText: "Released under the [MIT License](LICENSE). SceneCode is built on the open-source `doorlessai/explainer-video` engine (Copyright © 2026 Crazy Mei, MIT License); all original copyright notices and upstream attributions are preserved.",
   },
@@ -480,8 +472,7 @@ Output: Professionally rendered 1920×1080 MP4, 16:9, with audio normalized to -
     workflowLine: "💬 **发一句话选题** → 🎨 **套用 100+ 油管爆款画风** → 🎬 **本地直出 1080p 成片（含配音 · 字幕 · 音效）**",
     studioSub: "涵盖 Vox、Kurzgesagt、Fern、3Blue1Brown、LEMMiNO、Branch Education 等频道画风。共 **132 款确定性模板**，含 **32 款开发者 3D 产品发布、命令行演示与 Shorts 模板**。基于 `Three.js`、`WebGL` 和 `Canvas`，可用 **Claude Code**、**Codex**、**Google Antigravity** 或 **Cursor** 在本地导出 1080p 视频。",
     watchWithSound: "▶ 开启声音看完整宣传片 & 在线试玩 100+ 款画风 ↗",
-    nav: ["在线预览全部画风 ↗", "快速上手", "132 款风格", "常见问题", "路线图", "社区"],
-    guideNav: "X 教程",
+    nav: ["在线预览全部画风 ↗", "快速上手", "132 款风格", "常见问题", "路线图"],
     whyHeading: "## 为什么用它？",
     whyTable: `| 方案 | 画面与文字精准度 | 单条成本 | 上手门槛与画风库 |
 | :--- | :--- | :--- | :--- |
@@ -536,14 +527,6 @@ Output: Professionally rendered 1920×1080 MP4, 16:9, with audio normalized to -
       [" ", "6,000 Stars", "可视化网页时间线工作台——浏览器内微调镜头曲线与节拍并直接导出 MP4"],
       [" ", "10,000 Stars", "10～20 分钟多章节中长纪录片全自动编排引擎"],
     ],
-    communityHeading: "## 创作者社群与画风许愿",
-    communityBody: `想提名下一个要复刻的 YouTube 频道画风，或展示你做出的成片？欢迎加入 **[Telegram 创作者社群](https://t.me/explainerskill)**：
-
-- **提名新频道画风**：发一个你想复刻的 YouTube 频道或参考视频链接，高票画风优先加入模板库。
-- **作品展示与互推**：晒出你渲染的短片，优秀作品将收录进本仓库主页并在 [X \`@AveryRunsAI\`](https://x.com/AveryRunsAI) 转发推荐。
-
-🔔 **在 X 上关注 [@AveryRunsAI](https://x.com/AveryRunsAI)，获取最新实操教程、纯代码 3D 视频工作流与频道增长技巧。**`,
-    sisterText: "如果需要**角色表演驱动的 2D 火柴人叙事动画**，欢迎查看我们的 **11,000+ ★** 姊妹开源项目 [**`doorlessai/stickman-video-director`**](https://github.com/doorlessai/stickman-video-director)（[火柴人 TG 群](https://t.me/stickmanskill)）。",
     licenseHeading: "## 许可证",
     licenseText: "基于 [MIT License](LICENSE) 开源，个人与商业项目均可免费自由使用。SceneCode 基于开源项目 `doorlessai/explainer-video`（Copyright © 2026 Crazy Mei, MIT License）构建并保留原始版权声明。",
   },
@@ -555,8 +538,7 @@ const EXTRA_README_LOCALES = {
     workflowLine: "💬 **1プロンプト入力** → 🎨 **100+ の人気 YouTube スタイルを選択** → 🎬 **ローカルで 1080p 完成動画を出力（音声・字幕付き）**",
     studioSub: "Vox、Kurzgesagt、Fern、3Blue1Brown、LEMMiNO、Branch Education などのスタイルに対応。`Three.js`・`WebGL`・`Canvas` で実装した **全 132 種の決定論的テンプレート**には、開発者向けの 3D 製品発表、CLI デモ、ショート動画用の **32 種**も含まれます。**Claude Code**・**Codex**・**Antigravity**・**Cursor** でローカルから 1080p 動画を書き出せます。",
     watchWithSound: "▶ 音声付きで視聴 & 100+ スタイルをライブ体験 ↗",
-    nav: ["全スタイルをプレビュー ↗", "クイックスタート", "全132スタイル", "FAQ", "ロードマップ", "コミュニティ"],
-    guideNav: "Xのガイド",
+    nav: ["全スタイルをプレビュー ↗", "クイックスタート", "全132スタイル", "FAQ", "ロードマップ"],
     whyHeading: "## なぜ SceneCode なのか？",
     whyTable: `| アプローチ | 文字・数値の正確性 | 1本あたりのコスト | 制作工数・スタイル数 |
 | :--- | :--- | :--- | :--- |
@@ -580,22 +562,13 @@ const EXTRA_README_LOCALES = {
     catalogIntro: "すべて **`16:9`**・**`9:16`** 両対応——下のカテゴリーをクリックしてプレビューを展開：",
     faqHeading: "## よくある質問 (FAQ)",
     roadmapHeading: "## ロードマップ",
-    communityHeading: "## コミュニティ & スタイルリクエスト",
-    communityBody: `次に再現してほしい YouTube チャンネルの提案や、本スキルで作成した動画の共有は **[Telegram コミュニティ](https://t.me/explainerskill)** へ：
-
-- **新スタイルをリクエスト**：チャンネルや参考動画の URL を投稿してください。人気のスタイルから順に追加します。
-- **作例として掲載**：制作した動画をシェアすると、本 README や [X \`@AveryRunsAI\`](https://x.com/AveryRunsAI) で紹介します。
-
-🔔 **X で [@AveryRunsAI](https://x.com/AveryRunsAI) をフォローして、最新チュートリアル、3D 動画制作ワークフロー、チャンネル成長のコツをチェック。**`,
-    sisterText: "キャラクター主体の **2D 棒人間ストーリー動画**なら、**11,000+ ★** の姉妹スキル [**`doorlessai/stickman-video-director`**](https://github.com/doorlessai/stickman-video-director)（[Stickman Telegram](https://t.me/stickmanskill)）もご覧ください。",
   },
   ko: {
     studioLead: "인기 YouTube 3D 및 애니메이션 채널 100+곳의 스타일을 코드만으로 재현하세요. AI 생성 비용은 $0입니다.",
     workflowLine: "💬 **프롬프트 1줄** → 🎨 **100+ 인기 YouTube 스타일 선택** → 🎬 **1080p 완성 영상 로컬 렌더링 (음성·자막 포함)**",
     studioSub: "Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO, Branch Education 등의 스타일을 제공합니다. `Three.js`, `WebGL`, `Canvas` 기반의 **결정론적 템플릿 132개** 중 **32개**는 개발자용 3D 제품 출시 영상, CLI 데모, 쇼츠용입니다. **Claude Code**, **Codex**, **Antigravity**, **Cursor**로 1080p 영상을 로컬에서 렌더링하세요.",
     watchWithSound: "▶ 사운드 켜고 시청 & 100+ 스타일 라이브 체험 ↗",
-    nav: ["전체 스타일 미리보기 ↗", "빠른 시작", "132가지 스타일", "FAQ", "로드맵", "커뮤니티"],
-    guideNav: "X 가이드",
+    nav: ["전체 스타일 미리보기 ↗", "빠른 시작", "132가지 스타일", "FAQ", "로드맵"],
     whyHeading: "## 왜 SceneCode 인가요?",
     whyTable: `| 방식 | 텍스트·데이터 정확도 | 영상당 비용 | 작업량 & 스타일 라이브러리 |
 | :--- | :--- | :--- | :--- |
@@ -619,22 +592,13 @@ const EXTRA_README_LOCALES = {
     catalogIntro: "모든 템플릿이 **`16:9`** · **`9:16`** 화면을 네이티브 지원합니다 — 아래 컬렉션을 클릭해 미리보기를 펼쳐 보세요:",
     faqHeading: "## 자주 묻는 질문 (FAQ)",
     roadmapHeading: "## 로드맵",
-    communityHeading: "## 커뮤니티 & 스타일 요청",
-    communityBody: `다음에 추가되길 원하는 YouTube 채널 화풍이 있거나 만든 영상을 공유하고 싶다면 **[Telegram 커뮤니티](https://t.me/explainerskill)** 에 참여하세요:
-
-- **새 스타일 요청**: 원하는 YouTube 채널이나 참고 영상 링크를 올려 주시면 요청이 많은 스타일을 우선 제작합니다.
-- **작품 소개**: 이 스킬로 만든 영상을 공유해 주시면 README와 [X \`@AveryRunsAI\`](https://x.com/AveryRunsAI) 에 소개해 드립니다.
-
-🔔 **X에서 [@AveryRunsAI](https://x.com/AveryRunsAI)를 팔로우하고 최신 튜토리얼, 3D 영상 제작 워크플로, 채널 성장 팁을 확인하세요.**`,
-    sisterText: "캐릭터 중심의 **2D 스틱맨 스토리 애니메이션**은 **11,000+ ★** 자매 프로젝트 [**`doorlessai/stickman-video-director`**](https://github.com/doorlessai/stickman-video-director)([Stickman Telegram](https://t.me/stickmanskill))를 확인해 보세요.",
   },
   fr: {
     studioLead: "Recréez le style de 100+ chaînes YouTube de référence en 3D et en animation, tout en code, avec 0 $ de frais de génération par IA.",
     workflowLine: "💬 **1 prompt** → 🎨 **100+ styles YouTube viraux** → 🎬 **MP4 1080p complet (voix, sous-titres & son)**",
     studioSub: "De Vox, Kurzgesagt et Fern à 3Blue1Brown, LEMMiNO et Branch Education, explorez **132 modèles déterministes** en `Three.js`, `WebGL` et `Canvas`. Les développeurs disposent de **32 modèles** pour les lancements en 3D, les démos en ligne de commande et les Shorts. Rendu local en 1080p avec **Claude Code**, **Codex**, **Antigravity** ou **Cursor**.",
     watchWithSound: "▶ Voir avec le son & tester 100+ styles en direct ↗",
-    nav: ["Galerie des Styles ↗", "Démarrage rapide", "132 Styles", "FAQ", "Roadmap", "Communauté"],
-    guideNav: "Guide sur X",
+    nav: ["Galerie des Styles ↗", "Démarrage rapide", "132 Styles", "FAQ", "Roadmap"],
     featuredHeading: "## Styles YouTube Viraux, Recréés en Code",
     featuredQuote: "Les signatures visuelles 3D et motion design des plus grandes chaînes d'explication YouTube — rendues 100 % en code Three.js et Canvas. Cliquez sur un aperçu pour tester en direct et copier le prompt :",
     expandDrawerHint: "Cliquer pour déplier les aperçus",
@@ -652,22 +616,13 @@ const EXTRA_README_LOCALES = {
     catalogIntro: "Chaque modèle s'adapte nativement au **`16:9`** et au **`9:16`** — cliquez sur une collection pour déplier les aperçus :",
     faqHeading: "## FAQ",
     roadmapHeading: "## Roadmap",
-    communityHeading: "## Communauté & Demandes de Styles",
-    communityBody: `Envie de proposer le style visuel d'une chaîne YouTube ou de montrer votre dernière vidéo ? Rejoignez notre **[Communauté Telegram](https://t.me/explainerskill)** :
-
-- **Proposer un style YouTube** : partagez le lien d'une chaîne ou d'une vidéo de référence — les plus demandées rejoindront le catalogue.
-- **Être mis en avant** : publiez vos créations pour figurer dans ce README et sur [@AveryRunsAI sur X](https://x.com/AveryRunsAI).
-
-🔔 **Suivez [@AveryRunsAI](https://x.com/AveryRunsAI) sur X pour de nouveaux tutoriels, des workflows vidéo 3D et des conseils de croissance YouTube.**`,
-    sisterText: "Pour des **animations narratives 2D avec personnages**, découvrez notre projet à **11 000+ ★** [**`doorlessai/stickman-video-director`**](https://github.com/doorlessai/stickman-video-director) ([Telegram Stickman](https://t.me/stickmanskill)).",
   },
   "pt-BR": {
     studioLead: "Recrie o estilo de 100+ canais icônicos de 3D e animação do YouTube só com código, a US$ 0 de custo de geração por IA.",
     workflowLine: "💬 **1 prompt** → 🎨 **100+ estilos virais do YouTube** → 🎬 **MP4 1080p finalizado (voz, legendas e som)**",
     studioSub: "De Vox, Kurzgesagt e Fern a 3Blue1Brown, LEMMiNO e Branch Education, explore **132 modelos determinísticos** em `Three.js`, `WebGL` e `Canvas`. Há **32 opções para desenvolvedores** criarem lançamentos em 3D, demonstrações de CLI e Shorts. Renderize em 1080p localmente com **Claude Code**, **Codex**, **Antigravity** ou **Cursor**.",
     watchWithSound: "▶ Assistir com som & testar 100+ estilos ao vivo ↗",
-    nav: ["Galeria de Estilos ↗", "Início Rápido", "132 Estilos", "FAQ", "Roadmap", "Comunidade"],
-    guideNav: "Guia no X",
+    nav: ["Galeria de Estilos ↗", "Início Rápido", "132 Estilos", "FAQ", "Roadmap"],
     featuredHeading: "## Estilos Virais do YouTube, Recriados em Código",
     featuredQuote: "A estética 3D e motion graphics dos maiores canais explicativos do YouTube — renderizada 100% em Three.js e Canvas. Clique em qualquer prévia para testar ao vivo e copiar o prompt:",
     expandDrawerHint: "Clique para expandir os previews",
@@ -685,22 +640,13 @@ const EXTRA_README_LOCALES = {
     catalogIntro: "Todos os modelos se adaptam nativamente a **`16:9`** e **`9:16`** — clique em uma coleção para expandir as prévias:",
     faqHeading: "## Perguntas Frequentes (FAQ)",
     roadmapHeading: "## Roadmap",
-    communityHeading: "## Comunidade & Pedidos de Estilos",
-    communityBody: `Quer sugerir o estilo visual de um canal do YouTube ou mostrar um vídeo criado com esta skill? Entre na nossa **[Comunidade no Telegram](https://t.me/explainerskill)**:
-
-- **Pedir um estilo**: envie o link de um canal ou vídeo de referência — os mais votados entram primeiro no catálogo.
-- **Aparecer no destaque**: compartilhe seu vídeo para aparecer neste README e no [@AveryRunsAI no X](https://x.com/AveryRunsAI).
-
-🔔 **Siga [@AveryRunsAI](https://x.com/AveryRunsAI) no X para novos tutoriais, fluxos de vídeo 3D em código e dicas de crescimento de canal.**`,
-    sisterText: "Para **animações 2D narrativas com personagens stickman**, conheça nosso projeto com **11.000+ ★** [**`doorlessai/stickman-video-director`**](https://github.com/doorlessai/stickman-video-director) ([Telegram Stickman](https://t.me/stickmanskill)).",
   },
   tr: {
     studioLead: "3D ve animasyon alanında 100+ ikonik YouTube kanalının tarzını yalnızca kodla yeniden yaratın. Yapay zekâyla üretim maliyeti $0.",
     workflowLine: "💬 **Tek istem** → 🎨 **100+ popüler YouTube stili seçin** → 🎬 **Ses, altyazı ve 1080p MP4 hazır**",
     studioSub: "Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO ve Branch Education gibi kanallardan ilham alan stilleri keşfedin. `Three.js`, `WebGL` ve `Canvas` tabanlı **132 deterministik şablonun 32’si** geliştiricilere yönelik 3D ürün lansmanları, CLI demoları ve Shorts videoları içindir. **Claude Code**, **Codex**, **Antigravity** veya **Cursor** ile yerel olarak 1080p video oluşturun.",
     watchWithSound: "▶ Sesli izle & 100+ stili canlı dene ↗",
-    nav: ["Tüm Stilleri Önizle ↗", "Hızlı Başlangıç", "132 Stil", "SSS", "Yol Haritası", "Topluluk"],
-    guideNav: "X’te Rehber",
+    nav: ["Tüm Stilleri Önizle ↗", "Hızlı Başlangıç", "132 Stil", "SSS", "Yol Haritası"],
     featuredHeading: "## Kodla Yeniden Yaratılan Popüler YouTube Stilleri",
     featuredQuote: "Milyonlarca aboneli YouTube kanallarının imza 3D ve hareketli grafik estetiği — tamamen Three.js ve Canvas koduyla üretildi. Canlı önizleme ve istemi kopyalamak için herhangi bir karta tıklayın:",
     expandDrawerHint: "Önizlemeleri açmak için tıklayın",
@@ -718,22 +664,13 @@ const EXTRA_README_LOCALES = {
     catalogIntro: "Tüm şablonlar **`16:9`** ve **`9:16`** formatlarını doğal destekler — önizlemeleri açmak için bir koleksiyona tıklayın:",
     faqHeading: "## Sıkça Sorulan Sorular (SSS)",
     roadmapHeading: "## Yol Haritası",
-    communityHeading: "## Topluluk & Stil İstekleri",
-    communityBody: `Eklenmesini istediğiniz bir YouTube kanal tarzı mı var veya bu araçla bir video mu ürettiniz? **[Telegram Topluluğumuza](https://t.me/explainerskill)** katılın:
-
-- **Yeni stil iste**: Bir kanal veya referans video bağlantısı paylaşın — en çok istenenler kataloğa eklensin.
-- **Öne çık**: Ürettiğiniz videoyu paylaşın; seçilen çalışmalar bu README'de ve [X'te @AveryRunsAI](https://x.com/AveryRunsAI) hesabında yayınlansın.
-
-🔔 **Yeni eğitimler, 3D video iş akışları ve kanal büyütme ipuçları için X’te [@AveryRunsAI](https://x.com/AveryRunsAI) hesabını takip edin.**`,
-    sisterText: "Karakter odaklı **2D çöp adam hikâye animasyonları** için **11.000+ ★** alan [**`doorlessai/stickman-video-director`**](https://github.com/doorlessai/stickman-video-director) ([Stickman Telegram](https://t.me/stickmanskill)) projemize göz atın.",
   },
   id: {
     studioLead: "Tiru gaya 100+ channel YouTube ikonik di bidang 3D dan animasi hanya dengan kode. Biaya pembuatan gambar dan video dengan AI sebesar $0.",
     workflowLine: "💬 **1 prompt** → 🎨 **Pilih 100+ gaya YouTube viral** → 🎬 **Render lokal 1080p MP4 (suara & takarir)**",
     studioSub: "Pilih gaya Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO, Branch Education, dan lainnya. Tersedia **132 templat deterministik** berbasis `Three.js`, `WebGL`, dan `Canvas`, termasuk **32 templat untuk pengembang** yang membuat video peluncuran produk 3D, demo CLI, dan Shorts. Render video 1080p secara lokal dengan **Claude Code**, **Codex**, **Antigravity**, atau **Cursor**.",
     watchWithSound: "▶ Tonton dengan suara & coba 100+ gaya langsung ↗",
-    nav: ["Lihat Semua Gaya ↗", "Panduan Cepat", "132 Gaya", "FAQ", "Roadmap", "Komunitas"],
-    guideNav: "Panduan di X",
+    nav: ["Lihat Semua Gaya ↗", "Panduan Cepat", "132 Gaya", "FAQ", "Roadmap"],
     featuredHeading: "## Gaya YouTube Viral, Dibuat Ulang dengan Kode",
     featuredQuote: "Estetika visual 3D dan motion graphics khas channel explainer terbesar di YouTube — dirender 100% dengan Three.js dan Canvas. Klik kartu mana saja untuk pratinjau langsung dan menyalin prompt:",
     expandDrawerHint: "Klik untuk membuka pratinjau",
@@ -751,22 +688,13 @@ const EXTRA_README_LOCALES = {
     catalogIntro: "Setiap templat mendukung **`16:9`** dan **`9:16`** secara bawaan — klik koleksi di bawah untuk membuka pratinjau:",
     faqHeading: "## Pertanyaan Umum (FAQ)",
     roadmapHeading: "## Roadmap",
-    communityHeading: "## Komunitas & Permintaan Gaya",
-    communityBody: `Ingin mengusulkan gaya visual channel YouTube berikutnya atau memamerkan video hasil render Anda? Gabung ke **[Komunitas Telegram](https://t.me/explainerskill)**:
-
-- **Ajukan Gaya YouTube**: kirim tautan channel atau video referensi — pilihan terbanyak akan segera ditambahkan ke katalog.
-- **Tampil di Showcase**: bagikan klip Anda untuk ditampilkan di README ini dan [@AveryRunsAI di X](https://x.com/AveryRunsAI).
-
-🔔 **Ikuti [@AveryRunsAI](https://x.com/AveryRunsAI) di X untuk tutorial terbaru, alur produksi video 3D, dan tips pertumbuhan channel.**`,
-    sisterText: "Untuk **animasi cerita stickman 2D berkarakter**, lihat proyek **11.000+ ★** kami [**`doorlessai/stickman-video-director`**](https://github.com/doorlessai/stickman-video-director) ([Telegram Stickman](https://t.me/stickmanskill)).",
   },
   es: {
     studioLead: "Recrea el estilo de 100+ canales icónicos de 3D y animación de YouTube solo con código, con $0 de coste de generación por IA.",
     workflowLine: "💬 **1 prompt** → 🎨 **Elige entre 100+ estilos virales de YouTube** → 🎬 **MP4 1080p listo (voz, subtítulos y sonido)**",
     studioSub: "Desde Vox, Kurzgesagt y Fern hasta 3Blue1Brown, LEMMiNO y Branch Education, explora **132 plantillas deterministas** en `Three.js`, `WebGL` y `Canvas`. Los desarrolladores disponen de **32 plantillas** para lanzamientos en 3D, demostraciones de CLI y Shorts. Renderiza en 1080p en tu equipo con **Claude Code**, **Codex**, **Antigravity** o **Cursor**.",
     watchWithSound: "▶ Ver con sonido y probar 100+ estilos en vivo ↗",
-    nav: ["Ver Todos los Estilos ↗", "Inicio Rápido", "132 Estilos", "FAQ", "Hoja de Ruta", "Comunidad"],
-    guideNav: "Guía en X",
+    nav: ["Ver Todos los Estilos ↗", "Inicio Rápido", "132 Estilos", "FAQ", "Hoja de Ruta"],
     featuredHeading: "## Estilos Virales de YouTube, Recreados en Código",
     featuredQuote: "La estética 3D y motion graphics de los mayores canales explicativos de YouTube — renderizada 100% en Three.js y Canvas. Haz clic en cualquier tarjeta para previsualizar en vivo y copiar el prompt:",
     expandDrawerHint: "Haz clic para ver las vistas previas",
@@ -784,81 +712,9 @@ const EXTRA_README_LOCALES = {
     catalogIntro: "Cada plantilla se adapta de forma nativa a **`16:9`** y **`9:16`** — haz clic en cualquier colección para desplegar las vistas previas:",
     faqHeading: "## Preguntas Frecuentes (FAQ)",
     roadmapHeading: "## Hoja de Ruta",
-    communityHeading: "## Comunidad y Petición de Estilos",
-    communityBody: `¿Quieres proponer el estilo visual de un canal de YouTube o mostrar tu último vídeo? Únete a nuestra **[Comunidad en Telegram](https://t.me/explainerskill)**:
-
-- **Pedir un estilo**: envía el enlace de un canal o vídeo de referencia y los más votados se sumarán al catálogo.
-- **Salir destacado**: comparte tu vídeo para aparecer en este README y en [@AveryRunsAI en X](https://x.com/AveryRunsAI).
-
-🔔 **Sigue a [@AveryRunsAI](https://x.com/AveryRunsAI) en X para nuevos tutoriales, flujos de trabajo de video 3D y consejos de crecimiento de canal.**`,
-    sisterText: "Si buscas **animaciones narrativas 2D con personajes stickman**, explora nuestro proyecto con **11,000+ ★** [**`doorlessai/stickman-video-director`**](https://github.com/doorlessai/stickman-video-director) ([Telegram Stickman](https://t.me/stickmanskill)).",
   },
 };
 
 for (const [loc, over] of Object.entries(EXTRA_README_LOCALES)) {
   README_PACKS[loc] = { ...README_PACKS.en, ...over };
-}
-
-const RENOISE_EXPLAINER_URL_HTML = "https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612";
-const OPENSPEAKER_EXPLAINER_URL_HTML = "https://openspeaker.ai/?r=403259&amp;s=explainer";
-
-const SPONSOR_PACKS = {
-  en: {
-    sponsorHeading: "Sponsors",
-    sponsorSupportCta: "Support this project ↗",
-    sponsorRenoiseHtml: `<p>Realistic footage, AI presenters or product ads? Drop in a reference or idea: top AI video models, one subscription, consistent characters.</p><p>Cutting Room auto-edits captions and sound in minutes on Web, mobile, or Claude Code / Codex via MCP — with 1080p video from $0.033/s.</p><p>🔥 <strong>Advanced annual 79% off for a limited time — under $1.40/day, unlimited popular models for new members.</strong> <a href="${RENOISE_EXPLAINER_URL_HTML}">Unlock Unlimited + 79% Off&nbsp;→</a></p>`,
-    sponsorOpenSpeakerHtml: `<p>OpenSpeaker is an affordable multi-provider AI voiceover &amp; audio API built for creators and AI agents — access ElevenLabs, MiniMax, Fish Audio, Vbee, and Edge voices through one unified API or MCP server (Claude Code / Codex / Cursor), with built-in SRT transcript alignment.</p><p>Pay as you go with no monthly subscription required — <strong>starting at $5 for 1,000,000 credits</strong>. <a href="${OPENSPEAKER_EXPLAINER_URL_HTML}">Get Started with OpenSpeaker&nbsp;→</a></p>`,
-  },
-  "zh-CN": {
-    sponsorHeading: "项目赞助",
-    sponsorSupportCta: "支持本项目 ↗",
-    sponsorRenoiseHtml: `<p>想要真人实拍感画面、数字人口播或带货短片？把参考视频或需求丢给 Renoise AI，一个订阅调遍全球顶流视频大模型，超长单镜一次生成，角色全程一致。</p><p>Cutting Room 自动剪气口、配字幕音效，几小时的活几分钟搞定；网页、App 及 Claude Code、Codex（MCP）都能直接做，1080p 视频低至 ¥0.22/秒。</p><p>🔥 <strong>Advanced 年付首年限时 2.1 折，每天不到 ¥10，新会员热门模型不限量生成。</strong> <a href="${RENOISE_EXPLAINER_URL_HTML}">解锁无限生成 + 2.1 折&nbsp;→</a></p>`,
-    sponsorOpenSpeakerHtml: `<p>OpenSpeaker 是专为创作者与 AI Agent 打造的高性价比多引擎配音与音频平台——通过一套统一 API 或 MCP 服务（支持 Claude Code / Codex / Cursor），即可调用 ElevenLabs、MiniMax、Fish Audio、Vbee 与 Edge 音色库，并原生输出对齐好的 SRT 字幕。</p><p>按量付费、无需绑定月费订阅，<strong>低至 $5 起享 1,000,000 积分</strong>。<a href="${OPENSPEAKER_EXPLAINER_URL_HTML}">立即体验 OpenSpeaker&nbsp;→</a></p>`,
-  },
-  ja: {
-    sponsorHeading: "スポンサー",
-    sponsorSupportCta: "このプロジェクトを支援する ↗",
-    sponsorRenoiseHtml: `<p>実写風映像、AIプレゼンター、商品広告が必要ですか？参考動画やアイデアを Renoise AI に入れるだけで、世界の主要動画AIモデルを1つの契約で利用でき、長尺ワンカットも一貫したキャラクターで生成できます。</p><p>Cutting Room が無音カット・字幕・効果音を数分で自動編集。Web・アプリ・Claude Code / Codex（MCP）に対応し、1080p 動画は秒単価 $0.033〜。</p><p>🔥 <strong>Advanced 年間プランが期間限定 79% OFF — 1日 $1.40 未満、新規会員は人気モデルが無制限生成。</strong> <a href="${RENOISE_EXPLAINER_URL_HTML}">無制限生成 + 79% OFF を解除&nbsp;→</a></p>`,
-    sponsorOpenSpeakerHtml: `<p>OpenSpeaker はクリエイターや AI エージェント向けの高コスパなマルチプロバイダー AI 音声・オーディオ API です。単一の統合 API または MCP サーバー（Claude Code / Codex / Cursor 対応）から ElevenLabs、MiniMax、Fish Audio、Vbee、Edge の音声ライブラリを利用でき、SRT 字幕のタイムスタンプ同期も標準搭載しています。</p><p>月額サブスク不要の従量課金制で、<strong>$5 で 1,000,000 クレジットから利用可能</strong>。<a href="${OPENSPEAKER_EXPLAINER_URL_HTML}">OpenSpeaker を始める&nbsp;→</a></p>`,
-  },
-  ko: {
-    sponsorHeading: "스폰서",
-    sponsorSupportCta: "이 프로젝트 후원하기 ↗",
-    sponsorRenoiseHtml: `<p>실사 영상, AI 아바타 토킹 영상이나 제품 광고가 필요하신가요? 참고 영상이나 아이디어를 Renoise AI에 넣으면 하나의 구독으로 글로벌 최상위 AI 영상 모델을 호출하고, 롱테이크 원샷과 일관된 캐릭터를 생성합니다.</p><p>Cutting Room이 호흡 컷 편집, 자막과 효과음을 몇 분 만에 자동 완성합니다. 웹·모바일 및 Claude Code / Codex(MCP)를 지원하며 1080p 영상은 초당 $0.033부터 시작합니다.</p><p>🔥 <strong>Advanced 연간 플랜 기간 한정 79% 할인 — 하루 $1.40 미만, 신규 회원 인기 모델 무제한 생성.</strong> <a href="${RENOISE_EXPLAINER_URL_HTML}">무제한 생성 + 79% 할인 받기&nbsp;→</a></p>`,
-    sponsorOpenSpeakerHtml: `<p>OpenSpeaker는 크리에이터와 AI 에이전트를 위한 합리적인 멀티 프로바이더 AI 보이스오버·오디오 API입니다. 단일 통합 API 또는 MCP 서버(Claude Code / Codex / Cursor 지원)로 ElevenLabs, MiniMax, Fish Audio, Vbee, Edge 음성을 호출하고 타임스탬프가 정렬된 SRT 자막을 기본 출력합니다.</p><p>월 구독 없이 쓴 만큼만 내는 종량제로, <strong>$5에 1,000,000 크레딧부터 시작</strong>할 수 있습니다. <a href="${OPENSPEAKER_EXPLAINER_URL_HTML}">OpenSpeaker 시작하기&nbsp;→</a></p>`,
-  },
-  fr: {
-    sponsorHeading: "Sponsors",
-    sponsorSupportCta: "Soutenir ce projet ↗",
-    sponsorRenoiseHtml: `<p>Plans réalistes, présentateurs IA ou pubs produit ? Déposez une référence ou une idée dans Renoise AI : les meilleurs modèles vidéo IA dans un seul abonnement, avec des personnages cohérents.</p><p>Cutting Room monte automatiquement les sous-titres et le son en quelques minutes sur le web, mobile ou Claude Code / Codex via MCP — vidéo 1080p dès 0,033 $/s.</p><p>🔥 <strong>Forfait annuel Advanced à -79 % pour une durée limitée — moins de 1,40 $/jour, modèles populaires en illimité pour les nouveaux membres.</strong> <a href="${RENOISE_EXPLAINER_URL_HTML}">Débloquer l’illimité + -79 %&nbsp;→</a></p>`,
-    sponsorOpenSpeakerHtml: `<p>OpenSpeaker est une API voix off et audio IA multi-fournisseurs abordable conçue pour les créateurs et les agents IA — accédez aux voix ElevenLabs, MiniMax, Fish Audio, Vbee et Edge via une API unifiée ou un serveur MCP (Claude Code / Codex / Cursor), avec alignement SRT intégré.</p><p>Paiement à l’usage sans abonnement mensuel — <strong>à partir de 5 $ pour 1,000,000 de crédits</strong>. <a href="${OPENSPEAKER_EXPLAINER_URL_HTML}">Découvrir OpenSpeaker&nbsp;→</a></p>`,
-  },
-  "pt-BR": {
-    sponsorHeading: "Patrocinadores",
-    sponsorSupportCta: "Apoie este projeto ↗",
-    sponsorRenoiseHtml: `<p>Cenas realistas, apresentadores de IA ou anúncios de produtos? Envie uma referência ou ideia ao Renoise AI: os melhores modelos de vídeo IA em uma única assinatura, com personagens consistentes.</p><p>O Cutting Room edita legendas e som automaticamente em minutos na web, no celular ou no Claude Code / Codex via MCP — vídeo 1080p a partir de US$ 0,033/s.</p><p>🔥 <strong>Plano anual Advanced com 79% OFF por tempo limitado — menos de US$ 1,40/dia e modelos populares ilimitados para novos membros.</strong> <a href="${RENOISE_EXPLAINER_URL_HTML}">Liberar Ilimitado + 79% OFF&nbsp;→</a></p>`,
-    sponsorOpenSpeakerHtml: `<p>OpenSpeaker é uma API acessível de locução e áudio com IA multiproveedora feita para criadores e agentes de IA — acesse vozes da ElevenLabs, MiniMax, Fish Audio, Vbee e Edge por uma única API ou servidor MCP (Claude Code / Codex / Cursor), com alinhamento de legendas SRT integrado.</p><p>Pague conforme o uso, sem assinatura mensal — <strong>a partir de $5 para 1,000,000 de créditos</strong>. <a href="${OPENSPEAKER_EXPLAINER_URL_HTML}">Começar com OpenSpeaker&nbsp;→</a></p>`,
-  },
-  tr: {
-    sponsorHeading: "Sponsorlar",
-    sponsorSupportCta: "Bu projeyi destekleyin ↗",
-    sponsorRenoiseHtml: `<p>Gerçekçi görüntüler, yapay zekâ sunucular veya ürün reklamları mı lazım? Bir referans ya da fikir bırakın: en iyi yapay zekâ video modelleri tek abonelikte, tutarlı karakterlerle Renoise AI’da.</p><p>Cutting Room altyazı ve sesi web, mobil veya MCP ile Claude Code / Codex üzerinde dakikalar içinde otomatik kurgular — 1080p video saniyesi 0,033 $’dan başlar.</p><p>🔥 <strong>Advanced yıllık planda sınırlı süre %79 indirim — günde 1,40 $’ın altında, yeni üyelere popüler modellerde sınırsız üretim.</strong> <a href="${RENOISE_EXPLAINER_URL_HTML}">Sınırsız Üretim + %79 İndirimi Aç&nbsp;→</a></p>`,
-    sponsorOpenSpeakerHtml: `<p>OpenSpeaker, içerik üreticileri ve yapay zekâ ajanları için geliştirilmiş uygun maliyetli çok sağlayıcılı bir yapay zekâ seslendirme ve ses API’sidir — tek bir birleşik API veya MCP sunucusu (Claude Code / Codex / Cursor) üzerinden ElevenLabs, MiniMax, Fish Audio, Vbee ve Edge seslerine yerleşik SRT altyazı hizalamasıyla erişin.</p><p>Aylık abonelik olmadan kullandıkça ödeyin — <strong>1,000,000 kredi için $5’dan başlayan fiyatlarla</strong>. <a href="${OPENSPEAKER_EXPLAINER_URL_HTML}">OpenSpeaker ile Başlayın&nbsp;→</a></p>`,
-  },
-  id: {
-    sponsorHeading: "Sponsor",
-    sponsorSupportCta: "Dukung proyek ini ↗",
-    sponsorRenoiseHtml: `<p>Rekaman realistis, presenter AI, atau iklan produk? Masukkan referensi atau ide ke Renoise AI: model video AI papan atas dalam satu langganan dengan karakter yang konsisten.</p><p>Cutting Room mengedit takarir dan suara secara otomatis dalam hitungan menit di Web, seluler, atau Claude Code / Codex via MCP — video 1080p mulai $0,033/detik.</p><p>🔥 <strong>Paket tahunan Advanced diskon 79% untuk waktu terbatas — di bawah $1,40/hari, model populer tanpa batas untuk anggota baru.</strong> <a href="${RENOISE_EXPLAINER_URL_HTML}">Buka Unlimited + Diskon 79%&nbsp;→</a></p>`,
-    sponsorOpenSpeakerHtml: `<p>OpenSpeaker adalah API sulih suara &amp; audio AI multipenyedia yang terjangkau untuk kreator dan agen AI — akses suara ElevenLabs, MiniMax, Fish Audio, Vbee, dan Edge melalui satu API terpadu atau server MCP (Claude Code / Codex / Cursor), lengkap dengan penyelarasan takarir SRT bawaan.</p><p>Bayar sesuai pemakaian tanpa langganan bulanan — <strong>mulai dari $5 untuk 1,000,000 kredit</strong>. <a href="${OPENSPEAKER_EXPLAINER_URL_HTML}">Mulai dengan OpenSpeaker&nbsp;→</a></p>`,
-  },
-  es: {
-    sponsorHeading: "Patrocinadores",
-    sponsorSupportCta: "Apoya este proyecto ↗",
-    sponsorRenoiseHtml: `<p>¿Metraje realista, presentadores con IA o anuncios de producto? Sube una referencia o idea a Renoise AI: los mejores modelos de video con IA en una sola suscripción y personajes consistentes.</p><p>Cutting Room edita subtítulos y sonido automáticamente en minutos en web, móvil o Claude Code / Codex vía MCP — video 1080p desde $0.033/s.</p><p>🔥 <strong>Plan anual Advanced con 79% de descuento por tiempo limitado — menos de $1.40/día y modelos populares ilimitados para nuevos miembros.</strong> <a href="${RENOISE_EXPLAINER_URL_HTML}">Desbloquear Ilimitado + 79% DTO&nbsp;→</a></p>`,
-    sponsorOpenSpeakerHtml: `<p>OpenSpeaker es una API asequible de locución y audio con IA multiproveedor creada para creadores y agentes de IA — accede a voces de ElevenLabs, MiniMax, Fish Audio, Vbee y Edge mediante una API unificada o servidor MCP (Claude Code / Codex / Cursor), con alineación de subtítulos SRT integrada.</p><p>Pago por uso sin suscripción mensual — <strong>desde $5 por 1,000,000 de créditos</strong>. <a href="${OPENSPEAKER_EXPLAINER_URL_HTML}">Empezar con OpenSpeaker&nbsp;→</a></p>`,
-  },
-};
-
-for (const [loc, sp] of Object.entries(SPONSOR_PACKS)) {
-  if (README_PACKS[loc]) Object.assign(README_PACKS[loc], sp);
 }

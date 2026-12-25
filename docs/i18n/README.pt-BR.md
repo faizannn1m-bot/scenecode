@@ -143,26 +143,6 @@ A estética 3D e motion graphics dos maiores canais explicativos do YouTube — 
 
 ---
 
-<!-- project-sponsor:start -->
-<a id="project-sponsor"></a>
-
-#### Patrocinadores (Upstream) · [Apoie este projeto ↗](https://telegram.me/CrazyKaomei)
-
-<table>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-renoise"></a><a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612"><img src="../readme/sponsors/renoise.png" alt="Renoise" width="64"><br><strong>Renoise</strong></a></td>
-<td><p>Cenas realistas, apresentadores de IA ou anúncios de produtos? Envie uma referência ou ideia ao Renoise AI: os melhores modelos de vídeo IA em uma única assinatura, com personagens consistentes.</p><p>O Cutting Room edita legendas e som automaticamente em minutos na web, no celular ou no Claude Code / Codex via MCP — vídeo 1080p a partir de US$ 0,033/s.</p><p>🔥 <strong>Plano anual Advanced com 79% OFF por tempo limitado — menos de US$ 1,40/dia e modelos populares ilimitados para novos membros.</strong> <a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612">Liberar Ilimitado + 79% OFF&nbsp;→</a></p></td>
-</tr>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-openspeaker"></a><a href="https://openspeaker.ai/?r=403259&amp;s=explainer"><img src="../readme/sponsors/openspeaker.png" alt="OpenSpeaker" width="64"><br><strong>OpenSpeaker</strong></a></td>
-<td><p>OpenSpeaker é uma API acessível de locução e áudio com IA multiproveedora feita para criadores e agentes de IA — acesse vozes da ElevenLabs, MiniMax, Fish Audio, Vbee e Edge por uma única API ou servidor MCP (Claude Code / Codex / Cursor), com alinhamento de legendas SRT integrado.</p><p>Pague conforme o uso, sem assinatura mensal — <strong>a partir de $5 para 1,000,000 de créditos</strong>. <a href="https://openspeaker.ai/?r=403259&amp;s=explainer">Começar com OpenSpeaker&nbsp;→</a></p></td>
-</tr>
-</table>
-
-<!-- project-sponsor:end -->
-
----
-
 <a id="quick-start"></a>
 
 ## Início Rápido
@@ -1335,19 +1315,6 @@ Yes. All 132 templates support `16:9` (`1920×1080`) and `9:16` (`1080×1920`) u
 </details>
 
 ---
-
-<a id="community"></a>
-
-## Comunidade & Pedidos de Estilos
-
-Quer sugerir o estilo visual de um canal do YouTube ou mostrar um vídeo criado com esta skill? Entre na nossa **[Comunidade no Telegram](https://t.me/explainerskill)**:
-
-- **Pedir um estilo**: envie o link de um canal ou vídeo de referência — os mais votados entram primeiro no catálogo.
-- **Aparecer no destaque**: compartilhe seu vídeo para aparecer neste README e no [@AveryRunsAI no X](https://x.com/AveryRunsAI).
-
-🔔 **Siga [@AveryRunsAI](https://x.com/AveryRunsAI) no X para novos tutoriais, fluxos de vídeo 3D em código e dicas de crescimento de canal.**
-
-Para **animações 2D narrativas com personagens stickman**, conheça nosso projeto com **11.000+ ★** [**`doorlessai/stickman-video-director`**](https://github.com/doorlessai/stickman-video-director) ([Telegram Stickman](https://t.me/stickmanskill)).
 
 **SceneCode:** [https://scenecode.in](https://scenecode.in) · [@scenecode.in](https://instagram.com/scenecode.in)
 

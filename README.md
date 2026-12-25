@@ -245,26 +245,6 @@ Signature 2D and 3D motion aesthetics inspired by iconic YouTube explainer chann
 
 ---
 
-<!-- project-sponsor:start -->
-<a id="project-sponsor"></a>
-
-#### Sponsors (Upstream) · [Support this project ↗](https://telegram.me/CrazyKaomei)
-
-<table>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-renoise"></a><a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612"><img src="docs/readme/sponsors/renoise.png" alt="Renoise" width="64"><br><strong>Renoise</strong></a></td>
-<td><p>Realistic footage, AI presenters or product ads? Drop in a reference or idea: top AI video models, one subscription, consistent characters.</p><p>Cutting Room auto-edits captions and sound in minutes on Web, mobile, or Claude Code / Codex via MCP — with 1080p video from $0.033/s.</p><p>🔥 <strong>Advanced annual 79% off for a limited time — under $1.40/day, unlimited popular models for new members.</strong> <a href="https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612">Unlock Unlimited + 79% Off&nbsp;→</a></p></td>
-</tr>
-<tr>
-<td width="140" align="center" valign="middle"><a id="sponsor-openspeaker"></a><a href="https://openspeaker.ai/?r=403259&amp;s=explainer"><img src="docs/readme/sponsors/openspeaker.png" alt="OpenSpeaker" width="64"><br><strong>OpenSpeaker</strong></a></td>
-<td><p>OpenSpeaker is an affordable multi-provider AI voiceover &amp; audio API built for creators and AI agents — access ElevenLabs, MiniMax, Fish Audio, Vbee, and Edge voices through one unified API or MCP server (Claude Code / Codex / Cursor), with built-in SRT transcript alignment.</p><p>Pay as you go with no monthly subscription required — <strong>starting at $5 for 1,000,000 credits</strong>. <a href="https://openspeaker.ai/?r=403259&amp;s=explainer">Get Started with OpenSpeaker&nbsp;→</a></p></td>
-</tr>
-</table>
-
-<!-- project-sponsor:end -->
-
----
-
 <a id="styles"></a>
 
 ## Complete Style Catalogue — 132 Templates Across 8 Collections
@@ -1480,19 +1460,6 @@ Yes. All 132 templates support `16:9` (`1920×1080`) and `9:16` (`1080×1920`) u
 - **Website**: [https://scenecode.in](https://scenecode.in)
 - **Instagram**: [@scenecode.in](https://instagram.com/scenecode.in)
 - **Tagline**: *Code it. Animate it. Tell stories.*
-
-<a id="community"></a>
-
-### Upstream Community & Ecosystem
-
-Want a specific YouTube channel's visual style added next, or built a video with this skill? Join our **[Telegram Community](https://t.me/explainerskill)**:
-
-- **Request a YouTube Style**: Drop a channel or reference video link + your niche — top community picks get built into the catalog next.
-- **Get Featured**: Share a clip you rendered to get showcased in this README and on [@AveryRunsAI on X](https://x.com/AveryRunsAI).
-
-🔔 **Follow [@AveryRunsAI](https://x.com/AveryRunsAI) on X for step-by-step tutorials, pure-code 3D video workflows, and faceless channel growth tips.**
-
-Need **character-led 2D stick-figure storytelling** instead of 3D & motion graphics? Explore our **11,000+ ★** sister project [**`doorlessai/stickman-video-director`**](https://github.com/doorlessai/stickman-video-director) ([Stickman Telegram](https://t.me/stickmanskill)).
 
 ### Licence & Upstream Attribution
 Released under the **[MIT License](LICENSE)**.

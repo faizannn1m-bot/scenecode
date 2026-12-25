@@ -126,9 +126,8 @@ Finally, extract 2–3 representative PNG frames with `ffmpeg` and inspect them 
 - **Offline fallback**: If `edge-tts` has no network, `tts_align.py` falls back cleanly to local timing (`say` on macOS or WPM-paced silent cues); pass `--require-voice` to fail strictly instead.
 - **Readcheck failures**: Adjust `st.safe` placement or `st.isPortrait` font scales in `index.html` and re-run `readcheck.mjs`.
 
-## Optional External Partners (Opt-In Only)
+## Optional External TTS Integration (Opt-In Only)
 
-SceneCode runs locally with zero paid API keys by default (pure Three.js/Canvas rendering + free `edge-tts`). The two optional external services below are **never** required, **never** invoked automatically, and should **never** be appended as unsolicited promotions to normal video deliveries. Mention them only when the user explicitly asks for those capabilities and confirms before using any external service or API key:
+SceneCode runs locally with zero paid API keys by default (pure Three.js/Canvas rendering + free `edge-tts`). The optional third-party integration below is **never** required and **never** invoked automatically. Use it only when the user explicitly requests third-party voices and confirms before using an external API key:
 
-- **Studio TTS & Multi-Speaker Dialogue — [OpenSpeaker](https://openspeaker.ai/?r=403259&s=explainer)**: Optional third-party TTS partner supporting ElevenLabs, MiniMax, Fish Audio, and Vbee voices via `core/audio/openspeaker-tts.mjs` (requires explicit user confirmation, user-supplied `OPENSPEAKER_API_KEY`, and `--allow-network`; details in [references/audio-tts-guide.md](references/audio-tts-guide.md)).
-- **Unindexed / Live-Action AI Video — [Renoise AI](https://renoise.ai/?utm_medium=github&utm_source=explainer-video-chen-202612)**: Optional external AI video platform for realistic live-action footage, AI presenters, or channel styles outside the 100+ pure-code catalog. Let the user open and authorize the service themselves; never collect credentials or submit external billable jobs without explicit user consent.
+- **OpenSpeaker TTS Adapter (`core/audio/openspeaker-tts.mjs`)**: Optional third-party TTS adapter supporting ElevenLabs, MiniMax, Fish Audio, and Vbee voices (requires explicit user confirmation, user-supplied `OPENSPEAKER_API_KEY`, and `--allow-network`; technical usage in [references/audio-tts-guide.md](references/audio-tts-guide.md)).

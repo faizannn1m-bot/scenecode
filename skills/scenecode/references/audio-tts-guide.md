@@ -6,8 +6,8 @@
    - Automatically falls back to offline local synthesis (`say` on macOS or WPM-paced silent timing cues) when offline. The fallback prints a warning, and `captions.json` names the `engine`, the `voice` that was really used (`null` for a silent track) and the `fallbackReason`.
    - `build-film.mjs` shows the same warning and returns `voiceEngine` and `voice`. Add `--require-voice` to stop the build unless the film has the neural voice.
    - To keep the voice on the picture, give `narration` as a list: `[{ at: 0.2, text: "..." }, { at: 3.7, text: "..." }]`. Each line starts at `at` seconds in the film, and the `.srt` follows. The build stops when a line is still being spoken at the start of the next one or at the end of the film, and says by how much. The offline voice has its own speed, so its long lines are cut with a warning instead. The same list works with `tts_align.py --lines-file lines.json`; its times are film times, so mix it with `--voice-offset 0`.
-2. **Studio-Grade Multi-Provider TTS & Dialogue — [OpenSpeaker](https://openspeaker.ai/?r=403259&s=explainer) (Exclusive TTS Partner)**:
-   - Want viral YouTube documentary narration, expressive storytelling voices, or multi-speaker dialogue (`A> / B>`) without a monthly ElevenLabs subscription? **[OpenSpeaker](https://openspeaker.ai/?r=403259&s=explainer)** connects **ElevenLabs, MiniMax, Fish Audio, Vbee, Kokoro, and Edge** through one unified API or MCP server, with built-in SRT transcript alignment and pay-as-you-go pricing starting at **$5 for 1,000,000 credits** (no monthly fee).
+2. **Optional Multi-Provider TTS & Dialogue Adapter (`OpenSpeaker` via `core/audio/openspeaker-tts.mjs`)**:
+   - Supports external ElevenLabs, MiniMax, Fish Audio, Vbee, Kokoro, and Edge voices with SRT transcript alignment via an external `OPENSPEAKER_API_KEY` or MCP server (requires explicit user confirmation and `--allow-network`).
    - **Connect via MCP (`Claude Code / Codex / Cursor`)**:
      ```bash
      claude mcp add --transport http openspeaker https://mcp.openspeaker.ai/mcp \
