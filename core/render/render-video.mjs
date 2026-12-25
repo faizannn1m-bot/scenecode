@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * explainer-video · core/render/render-video.mjs
+ * SceneCode · core/render/render-video.mjs
  * Deterministic frame-by-frame headless renderer -> H.264 MP4, Animated WebP preview, and WebP poster.
  */
 

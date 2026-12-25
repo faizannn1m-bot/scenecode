@@ -1,5 +1,5 @@
 /**
- * explainer-video · core/runtime/motion.js
+ * SceneCode · core/runtime/motion.js
  * Deterministic math, analytical springs, easings, seeded noise, and timeline helpers.
  * Zero Math.random() — every frame render(t) is 100% pure and repeatable.
  */

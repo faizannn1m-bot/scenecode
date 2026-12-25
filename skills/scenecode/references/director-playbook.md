@@ -1,6 +1,6 @@
-# Explainer Video Director Playbook (`DIRECTOR.md`)
+# SceneCode Director Playbook (`DIRECTOR.md`)
 
-> **Core Philosophy**: Ask a generic coding agent for "a video" and it builds either a boring PowerPoint slideshow or a dark-blue SaaS dashboard of glowing rounded rectangles. Ask an **Explainer Video Director** and every idea becomes **a physical place or event**: a sunlit concrete room, a paper boat on a dark sea, a glass tank draining through twelve brass valves, or a kilometer-high monolith casting desert shadows — paired with sculptural typography and `-14 LUFS` sound design.
+> **Core Philosophy**: Ask a generic coding agent for "a video" and it builds either a boring PowerPoint slideshow or a dark-blue SaaS dashboard of glowing rounded rectangles. Ask a **SceneCode Director** and every idea becomes **a physical place or event**: a sunlit concrete room, a paper boat on a dark sea, a glass tank draining through twelve brass valves, or a kilometer-high monolith casting desert shadows — paired with sculptural typography and `-14 LUFS` sound design.
 
 ---
 

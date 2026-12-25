@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * explainer-video · scripts/build-readme-assets.mjs
+ * SceneCode · scripts/build-readme-assets.mjs
  * Renders:
  * 1. Animated 4-act `.webp` preview cards (`assets/readme/cards/<id>.webp`).
  * 2. Minimalist Western editorial Station Header Banners (`assets/readme/stations/<station>-{en,zh}-{dark,light}.webp`).
@@ -216,26 +216,26 @@ async function renderHeroCovers(browser, baseUrl, styles) {
   for (const lang of ["en", "zh"]) {
     for (const theme of ["dark", "light"]) {
       const isDark = theme === "dark";
-      const bg = isDark ? "#09090B" : "#F6F5F1";
+      const bg = isDark ? "#0B0B0F" : "#F6F5F1";
       const border = isDark ? "rgba(255,255,255,0.11)" : "rgba(20,20,19,0.12)";
       const gridLine = isDark ? "rgba(255,255,255,0.035)" : "rgba(20,20,19,0.04)";
-      const text = isDark ? "#FAFAFA" : "#141413";
+      const text = isDark ? "#F5F5F7" : "#141413";
       const secondary = isDark ? "#A1A1AA" : "#575651";
       const mono = isDark ? "#71717A" : "#8A8881";
       const cardBorder = isDark ? "rgba(255,255,255,0.14)" : "rgba(20,20,19,0.14)";
 
       const eyebrow =
         lang === "zh"
-          ? "OPEN-SOURCE AGENT SKILL  ·  MIT LICENSE"
-          : "OPEN-SOURCE AGENT SKILL  ·  MIT LICENSE";
+          ? "SCENECODE · OPEN-SOURCE AGENT SKILL · MIT LICENSE"
+          : "SCENECODE · OPEN-SOURCE AGENT SKILL · MIT LICENSE";
       const h1Html =
         lang === "zh"
-          ? `Explainer Video<br/><span style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;color:${secondary};font-size:44px;">动态影像，由代码书写。</span>`
-          : `Explainer Video<br/><span style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;color:${secondary};font-size:46px;">Motion graphics, written in code.</span>`;
+          ? `Scene<span style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;">Code</span><br/><span style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;color:${secondary};font-size:44px;">编写代码，驱动影像，讲述故事。</span>`
+          : `Scene<span style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;">Code</span><br/><span style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;color:${secondary};font-size:46px;">Code it. Animate it. Tell stories.</span>`;
       const lead =
         lang === "zh"
-          ? `用纯代码复刻 100+ 爆款 YouTube 3D 与动画频道画风，涵盖 Vox、Kurzgesagt、Fern 等。含开发者 3D 发布模板在内，共 ${styles.length} 款确定性模板，AI 生图与视频生成费用为 $0。`
-          : `Replicate 100+ YouTube 3D & animation styles (${styles.length} total deterministic templates), from Vox and Kurzgesagt to Fern. Create developer 3D launches in pure code at $0 AI generation cost.`;
+          ? `100+ 爆款 YouTube 动画画风，代码重构（共 ${styles.length} 款确定性 2D/3D 模板）。借助 AI 编程助手在本地生成并渲染专业视频。`
+          : `100+ iconic YouTube animation styles. Recreated in code (${styles.length} deterministic 2D & 3D templates). Build cinematic videos locally with AI coding agents.`;
       const specs =
         lang === "zh"
           ? `${styles.length} STYLES   ·   16:9 & 9:16   ·   NEURAL VOICE & -14 LUFS   ·   READCHECK QA`

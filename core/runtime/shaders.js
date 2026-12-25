@@ -1,5 +1,5 @@
 /**
- * explainer-video · core/runtime/shaders.js
+ * SceneCode · core/runtime/shaders.js
  * Deterministic WebGL 1 GLSL Full-Screen Fragment Shader Backdrop for ExplainerStage.
  * Preserves drawing buffer so headless frame-by-frame Chrome rendering captures crisp 60fps GPU pixels!
  */

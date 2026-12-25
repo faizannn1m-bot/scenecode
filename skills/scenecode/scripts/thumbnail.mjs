@@ -23,7 +23,7 @@ invariant(!fs.existsSync(out),'Choose a new output directory. Nothing will be ov
 invariant(!(o.image&&o.video),'Choose one image or video')
 invariant(!o.mode||['art','code'].includes(o.mode),'--mode code or art')
 invariant(!o.jpeg||process.platform==='darwin','--jpeg requires macOS WebKit. Export JPG in the editor on other systems.')
-invariant(fs.existsSync(path.join(kit,'cases.js')), 'Run the thumbnail script from a full explainer-video checkout containing docs/thumbnails.')
+invariant(fs.existsSync(path.join(kit,'cases.js')), 'Run the thumbnail script from a full SceneCode checkout containing docs/thumbnails.')
 const load=f=>import(pathToFileURL(path.join(kit,f)).href)
 globalThis.ThumbFrames={}
 await load('cases.js');await load('recipes.js');await load('engine.js')

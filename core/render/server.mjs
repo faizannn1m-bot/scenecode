@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * explainer-video · core/render/server.mjs
+ * SceneCode · core/render/server.mjs
  * Zero-dependency static HTTP server for deterministic headless rendering & local live preview.
  */
 
@@ -30,7 +30,7 @@ let cachedPythonAll = null;
 let cachedPythonImaging = null;
 
 export function resolvePythonBin({ imaging = false } = {}) {
-  const envBin = process.env.EXPLAINER_PYTHON || process.env.PYTHON;
+  const envBin = process.env.SCENECODE_PYTHON || process.env.EXPLAINER_PYTHON || process.env.PYTHON;
   if (envBin) return envBin;
   if (imaging && cachedPythonImaging) return cachedPythonImaging;
   if (!imaging && cachedPythonAll) return cachedPythonAll;
@@ -150,7 +150,7 @@ if (isDirectCliRun(import.meta.url)) {
   const portIdx = args.indexOf("--port");
   const port = portIdx >= 0 ? Number(args[portIdx + 1]) : 4173;
   startStaticServer({ port }).then(({ baseUrl }) => {
-    console.log(`Explainer Video dev server running at ${baseUrl}`);
+    console.log(`SceneCode dev server running at ${baseUrl}`);
     console.log(`Live Gallery: ${baseUrl}/docs/index.html`);
   });
 }

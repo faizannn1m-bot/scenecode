@@ -1,6 +1,6 @@
-# Style Index · 100+ YouTube 3D & Animation Styles and Developer 3D Launches
+# SceneCode Style Index · 100+ Iconic YouTube Animation Styles & Developer 3D Launches
 
-> **132 deterministic templates across 8 categories**. Render **16:9 YouTube** and **9:16 Shorts** in pure code at **$0 AI generation cost**. Generated from `styles/*/style.json`.
+> **132 deterministic templates across 8 categories**. Render **16:9 YouTube** and **9:16 Shorts** locally in pure code. Generated from `styles/*/style.json`.
 
 ## 01 · Product & App Showcases (产品揭幕与独立开发)
 

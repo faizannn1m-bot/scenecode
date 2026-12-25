@@ -1,5 +1,5 @@
 /**
- * explainer-video · core/runtime/physical-world.js
+ * SceneCode · core/runtime/physical-world.js
  * Studio-Grade Physical World, ACES Filmic Lighting, Procedural PBR Materials,
  * Monumental Editorial Typography & Fibrous Paper-Tear Transitions.
  *

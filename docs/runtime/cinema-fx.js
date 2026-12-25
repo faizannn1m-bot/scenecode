@@ -1,5 +1,5 @@
 /**
- * explainer-video · core/runtime/cinema-fx.js
+ * SceneCode · core/runtime/cinema-fx.js
  * Sizzle-Trailer Grade Visual FX Primitives for High-Impact Faceless YouTube & Creator Films:
  * - Beat-synced optical camera rig (continuous Ken Burns push-in + beat-cut zoom punch + handheld micro-drift)
  * - Liquid frosted glass cards with 1px specular top-rim highlight & animated diagonal sheen sweep

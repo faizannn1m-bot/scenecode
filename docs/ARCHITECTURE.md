@@ -1,6 +1,6 @@
 # Technical Architecture (`ARCHITECTURE.md`)
 
-`explainer-video` renders deterministic, broadcast-ready 1080p MP4 explainer videos and 60fps interactive web previews directly from pure code (`HTML5 + HiDPI Canvas + SVG + Three.js`), with **$0 image/video generation API costs**.
+`SceneCode` renders deterministic, broadcast-ready 1080p MP4 explainer videos and 60fps interactive web previews directly from pure code (`HTML5 + HiDPI Canvas + SVG + Three.js`), locally on your machine with zero cloud video-generation API costs.
 
 ```text
 Script / Topic / Audio

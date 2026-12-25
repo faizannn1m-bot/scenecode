@@ -1,5 +1,5 @@
 /**
- * explainer-video · core/runtime/three-helpers.js
+ * SceneCode · core/runtime/three-helpers.js
  * Studio Three.js PBR Environment, Procedural Metallic 3D Devices (MacBook, iPhone, Spatial Glass Cards),
  * Isometric Miniature Builders, and 3D-to-2D Screen Projection for ExplainerStage.
  */

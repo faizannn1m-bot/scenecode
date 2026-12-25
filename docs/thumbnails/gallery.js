@@ -49,7 +49,7 @@ function createCoverViewer() {
     }
     if(field.value!==text)return;
     get('cover-result').textContent=ok
-      ? (zh?'已复制。粘贴到装有 explainer-video 的对话里，附上脚本或视频即可。':'Copied. Paste in a chat with explainer-video and attach your script or video.')
+      ? (zh?'已复制。粘贴到装有 scenecode 的对话里，附上脚本或视频即可。':'Copied. Paste in a chat with SceneCode and attach your script or video.')
       : (zh?'指令已选中，请手动复制。':'Prompt selected. Copy the text manually.');
   };
   try { roomy = localStorage.getItem('ev.gallery.covers') === 'large'; } catch {}
@@ -89,7 +89,7 @@ function createCoverViewer() {
     label(get('cover-next'),zh ? '下一张' : 'Next thumbnail');
     label(get('cover-close'),zh ? '关闭预览' : 'Close preview');
     get('brief-title').textContent = zh?'用到我的视频':'Use for my video';
-    get('brief-help').textContent = zh?'保留构图和画风，用你的视频内容重新设计。复制指令后交给 Explainer Video Skill 制作。':'Keep the style and composition. Copy the prompt to the Explainer Video Skill to create a new thumbnail.';
+    get('brief-help').textContent = zh?'保留构图和画风，用你的视频内容重新设计。复制指令后交给 SceneCode Skill 制作。':'Keep the style and composition. Copy the prompt to the SceneCode Skill to create a new thumbnail.';
     get('brief-subject').textContent = zh?'我的视频主题':'My video topic';
     get('cover-topic').placeholder = zh?'留空则使用当前视频或脚本':'Defaults to your current video or script';
     get('brief-evidence').textContent = zh?'关键画面或结果（选填）':'Key scene or result (optional)';

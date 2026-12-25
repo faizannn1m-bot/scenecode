@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="iconMetal" x1="40" y1="40" x2="216" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#E4E4E7"/>
+      <stop offset="100%" stop-color="#A1A1AA"/>
+    </linearGradient>
+  </defs>
+  <!-- Icon-only minimal monochrome geometric emblem -->
+  <path d="M52 40H108V60H72V196H108V216H52C43.163 216 36 208.837 36 200V56C36 47.163 43.163 40 52 40Z" fill="url(#iconMetal)"/>
+  <path d="M204 40H148V60H184V196H148V216H204C212.837 216 220 208.837 220 200V56C220 47.163 212.837 40 204 40Z" fill="url(#iconMetal)" opacity="0.7"/>
+  <path d="M102 82.5C102 76.7 108.4 73.1 113.3 76.2L173.8 113.7C178.5 116.6 178.5 123.4 173.8 126.3L113.3 163.8C108.4 166.9 102 163.3 102 157.5V82.5Z" fill="#FFFFFF"/>
+  <rect x="102" y="178" width="60" height="8" rx="4" fill="#D4D4D8" opacity="0.6"/>
+</svg>

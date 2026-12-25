@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-explainer-video · core/audio/mix_master.py
+SceneCode · core/audio/mix_master.py
 Broadcast Audio Mixer & -14 LUFS Loudness Master:
 1. Synthesizes frame-accurate Foley SFX from timeline events (`[{t, sfx, gain, pan}]`).
 2. Generates procedural ambient BGM underscore.

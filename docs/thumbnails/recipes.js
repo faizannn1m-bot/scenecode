@@ -39,7 +39,7 @@ function brief(item,zh,topic='',evidence='',vertical=false){
  const fact=evidence.trim()
  const size=vertical?'9:16 · 1080×1920':'16:9 · 1280×720'
  return (zh?[
-  '请用 explainer-video Skill 为我的视频做缩略图（'+size+'）。',
+  '请用 scenecode Skill 为我的视频做缩略图（'+size+'）。',
   '我的主题：'+subject,fact&&'片中关键画面或事实：'+fact,
   '构图参考 #'+item.no+'「'+name+'」：'+idea,
   vertical&&'为竖屏重新安排主次关系和文字留白，保留关键动作，不要直接裁切横图。',
@@ -48,7 +48,7 @@ function brief(item,zh,topic='',evidence='',vertical=false){
   '给我 3 张方案。A 沿用参考构图，B 换成结果，C 放大一处线索。每张用不同的关键画面。用干净底图，文字独立可改，避开右下角时长。若缺画面，先给我对应的无字生图提示词，不用无关占位图。',
   '按 168 像素宽检查可读性，交付对比预览、JPG 和可编辑源文件。不改标题或视频，不上传。'
  ]:[
-  'Use the explainer-video Skill to make thumbnails for my video ('+size+').',
+  'Use the scenecode Skill to make thumbnails for my video ('+size+').',
   'My topic: '+subject,fact&&'Key scene or fact: '+fact,
   'Composition #'+item.no+' · '+name+'. '+idea,
   vertical&&'Recompose for portrait. Preserve the key action and reserve space for type. Avoid cropping a wide image.',

@@ -129,7 +129,7 @@ test('Reject ambiguous cases and bad briefs',()=>{
 })
 test('CLI writes a portable project, protects existing outputs and reopens',()=>{
  const folder=mkdtempSync(resolve(tmpdir(),'ev-thumb-'))
- const cli=(...args)=>execFileSync(process.execPath,[resolve(root,'skills/explainer-video/scripts/thumbnail.mjs'),...args],{cwd:folder,stdio:'pipe'})
+ const cli=(...args)=>execFileSync(process.execPath,[resolve(root,'skills/scenecode/scripts/thumbnail.mjs'),...args],{cwd:folder,stdio:'pipe'})
  cli('--case','085','--out','first')
  const existing=readFileSync(resolve(folder,'first/A.svg'),'utf8')
  const project=JSON.parse(readFileSync(resolve(folder,'first/project.json'),'utf8'))
@@ -142,7 +142,7 @@ test('CLI writes a portable project, protects existing outputs and reopens',()=>
 })
 test('CLI keeps captioned frames opt-in when a case has no clean illustration',()=>{
  const folder=mkdtempSync(resolve(tmpdir(),'ev-thumb-'))
- const cli=(...args)=>execFileSync(process.execPath,[resolve(root,'skills/explainer-video/scripts/thumbnail.mjs'),'--case','002',...args],{cwd:folder,stdio:'pipe'})
+ const cli=(...args)=>execFileSync(process.execPath,[resolve(root,'skills/scenecode/scripts/thumbnail.mjs'),'--case','002',...args],{cwd:folder,stdio:'pipe'})
  cli('--vertical','--out','brief')
  assert(readFileSync(resolve(folder,'brief/art-prompt.txt'),'utf8').includes('portrait 9:16'))
  for(const h of E.find('002').hooks)assert(readFileSync(resolve(folder,'brief/choices.txt'),'utf8').includes(h))

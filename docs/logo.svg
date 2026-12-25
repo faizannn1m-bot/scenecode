@@ -1,25 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
   <defs>
-    <linearGradient id="bgGrad" x1="28" y1="28" x2="228" y2="228" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#1E1B4B"/>
+    <linearGradient id="scBg" x1="20" y1="20" x2="236" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111116"/>
+      <stop offset="100%" stop-color="#0B0B0F"/>
     </linearGradient>
-    <linearGradient id="accentGrad" x1="64" y1="64" x2="196" y2="196" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="55%" stop-color="#818CF8"/>
-      <stop offset="100%" stop-color="#F43F5E"/>
+    <linearGradient id="scSilver" x1="56" y1="56" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E4E4E7"/>
+      <stop offset="100%" stop-color="#A1A1AA"/>
     </linearGradient>
   </defs>
-  <!-- 10% safe outer margin: 26..230 -->
-  <rect x="26" y="26" width="204" height="204" rx="46" fill="url(#bgGrad)" stroke="url(#accentGrad)" stroke-width="6"/>
-  <!-- Rising chart / motion bars on left -->
-  <rect x="64" y="142" width="16" height="44" rx="8" fill="#38BDF8" opacity="0.85"/>
-  <rect x="90" y="114" width="16" height="72" rx="8" fill="#818CF8"/>
-  <rect x="116" y="82" width="16" height="104" rx="8" fill="#FDE047"/>
-  <!-- Crisp play prism on right -->
-  <path d="M148 84.5C148 79.2 153.8 75.9 158.3 78.7L197.5 103.2C201.8 105.9 201.8 112.1 197.5 114.8L158.3 139.3C153.8 142.1 148 138.8 148 133.5V84.5Z" fill="#FFFFFF"/>
-  <!-- Timeline scrub track at bottom -->
-  <rect x="64" y="198" width="132" height="6" rx="3" fill="#334155"/>
-  <rect x="64" y="198" width="88" height="6" rx="3" fill="#F43F5E"/>
-  <circle cx="152" cy="201" r="7" fill="#FFFFFF" stroke="#F43F5E" stroke-width="3"/>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#scBg)" stroke="rgba(245,245,247,0.16)" stroke-width="4"/>
+  <!-- Outer geometric cinema-code frame -->
+  <path d="M68 64H112V80H84V176H112V192H68C61.373 192 56 186.627 56 180V76C56 69.373 61.373 64 68 64Z" fill="url(#scSilver)"/>
+  <path d="M188 64H144V80H172V176H144V192H188C194.627 192 200 186.627 200 180V76C200 69.373 194.627 64 188 64Z" fill="url(#scSilver)" opacity="0.72"/>
+  <!-- Inner geometric motion prism -->
+  <path d="M108 92.5C108 88.2 112.7 85.5 116.4 87.8L161.6 115.3C165.1 117.5 165.1 122.5 161.6 124.7L116.4 152.2C112.7 154.5 108 151.8 108 147.5V92.5Z" fill="#FFFFFF"/>
+  <!-- Subtle timeline rule -->
+  <rect x="108" y="162" width="48" height="6" rx="3" fill="#A1A1AA" opacity="0.5"/>
 </svg>

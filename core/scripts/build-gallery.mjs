@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * explainer-video · scripts/build-gallery.mjs
- * Builds the 9-Language Spacious Studio Gallery (`docs/index.html`) + SEO assets (`sitemap.xml`, `robots.txt`, `og-cover.png`).
+ * SceneCode · scripts/build-gallery.mjs
+ * Builds the 9-Language Studio Gallery (`docs/index.html`) + SEO assets (`sitemap.xml`, `robots.txt`).
  */
 
 import fs from "node:fs";
@@ -13,7 +13,9 @@ import { LOCALES, SITE_PACKS } from "./i18n-packs.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "../..");
 const DOCS_DIR = path.join(REPO_ROOT, "docs");
-const SITE_URL = "https://doorlessai.github.io/explainer-video/";
+// Canonical gallery URL (optional); host-bound canonical, hreflang, og:url, absolute image URLs, and sitemap directives are omitted unless SCENECODE_GALLERY_URL is explicitly configured.
+const RAW_SITE_URL = (process.env.SCENECODE_GALLERY_URL || "").trim();
+const SITE_URL = RAW_SITE_URL ? RAW_SITE_URL.replace(/\/?$/, "/") : "";
 
 function copyDirRecursive(src, dest) {
   fs.mkdirSync(dest, { recursive: true });
@@ -135,18 +137,31 @@ export function buildGallerySite() {
     }
   }
 
-  // 4. Write SEO sitemap.xml & robots.txt
-  const today = new Date().toISOString().slice(0, 10);
-  const sitemapUrls = [
-    SITE_URL,
-    ...LOCALES.filter((l) => l.code !== "en").map((l) => `${SITE_URL}?lang=${l.code}`),
-  ];
-  const sitemapXml =
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    sitemapUrls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>`).join("\n") +
-    `\n</urlset>\n`;
-  fs.writeFileSync(path.join(DOCS_DIR, "sitemap.xml"), sitemapXml, "utf-8");
-  fs.writeFileSync(path.join(DOCS_DIR, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}sitemap.xml\n`, "utf-8");
+  // 4. Write SEO sitemap.xml & robots.txt (emit host-bound URLs only when SCENECODE_GALLERY_URL is set)
+  if (SITE_URL) {
+    const today = new Date().toISOString().slice(0, 10);
+    const sitemapUrls = [
+      SITE_URL,
+      ...LOCALES.filter((l) => l.code !== "en").map((l) => `${SITE_URL}?lang=${l.code}`),
+    ];
+    const sitemapXml =
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+      sitemapUrls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>`).join("\n") +
+      `\n</urlset>\n`;
+    fs.writeFileSync(path.join(DOCS_DIR, "sitemap.xml"), sitemapXml, "utf-8");
+    fs.writeFileSync(path.join(DOCS_DIR, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}sitemap.xml\n`, "utf-8");
+  } else {
+    fs.writeFileSync(
+      path.join(DOCS_DIR, "sitemap.xml"),
+      `<?xml version="1.0" encoding="UTF-8"?>\n<!-- Set SCENECODE_GALLERY_URL and rerun npm run build:gallery to emit hosted sitemap URLs. -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n`,
+      "utf-8"
+    );
+    fs.writeFileSync(
+      path.join(DOCS_DIR, "robots.txt"),
+      `# Set SCENECODE_GALLERY_URL and rerun npm run build:gallery to emit Sitemap directive.\nUser-agent: *\nAllow: /\n`,
+      "utf-8"
+    );
+  }
 
   // 5. Write catalog JS data
   const dataJs = `window.EXPLAINER_GALLERY_DATA = ${JSON.stringify({ stations, styles: enrichedStyles }, null, 2)};\n`;
@@ -160,23 +175,31 @@ export function buildGallerySite() {
 }
 
 function buildGalleryHtml(styleCount) {
-  const title = "100+ YouTube 3D & Animation Styles in Pure Code | Explainer Video";
-  const description = "Replicate 100+ YouTube 3D & animation styles like Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO and Branch Education. Create 3D launches in pure code at $0 API cost.";
-  const hreflangs = LOCALES.map((l) => {
-    const url = l.code === "en" ? SITE_URL : `${SITE_URL}?lang=${l.code}`;
-    return `  <link rel="alternate" hreflang="${l.htmlLang}" href="${url}" />`;
-  }).join("\n");
+  const title = "SceneCode — 100+ iconic YouTube animation styles. Recreated in code.";
+  const description = "SceneCode is a code-powered animation toolkit that helps creators produce cinematic 2D and 3D explainer videos using 132 deterministic templates and AI coding agents.";
+  const socialImageUrl = SITE_URL ? `${SITE_URL}brand/social-preview.svg` : "./brand/social-preview.svg";
+  const hostMetaLines = SITE_URL
+    ? [
+        `  <link rel="canonical" href="${SITE_URL}" />`,
+        ...LOCALES.map((l) => {
+          const url = l.code === "en" ? SITE_URL : `${SITE_URL}?lang=${l.code}`;
+          return `  <link rel="alternate" hreflang="${l.htmlLang}" href="${url}" />`;
+        }),
+        `  <link rel="alternate" hreflang="x-default" href="${SITE_URL}" />`,
+      ].join("\n")
+    : "";
+  const ogUrlMeta = SITE_URL ? `\n  <meta property="og:url" content="${SITE_URL}" />` : "";
 
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Explainer Video",
+    name: "SceneCode",
     applicationCategory: "MultimediaApplication",
     operatingSystem: "macOS, Linux, Windows",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     license: "https://opensource.org/licenses/MIT",
-    url: SITE_URL,
-    codeRepository: "https://github.com/doorlessai/explainer-video",
+    url: "https://scenecode.in",
+    codeRepository: "https://github.com/faizannn1m-bot/scenecode",
     description,
     featureList: [
       `${styleCount} deterministic Three.js and Canvas templates for YouTube and developer launches`,
@@ -191,48 +214,45 @@ function buildGalleryHtml(styleCount) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${title}</title>
-  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
-  <link rel="canonical" href="${SITE_URL}" />
-${hreflangs}
-  <link rel="alternate" hreflang="x-default" href="${SITE_URL}" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />${hostMetaLines ? `\n${hostMetaLines}` : ""}
   <meta name="description" content="${description}" />
-  <meta name="keywords" content="YouTube animation, 3D explainer, Vox style, Kurzgesagt style, Fern, 3Blue1Brown, LEMMiNO, Branch Education, Three.js, Canvas, 3D product launch, Claude Code skill, Codex skill" />
+  <meta name="keywords" content="SceneCode, YouTube animation, 3D explainer, Vox style, Kurzgesagt style, Fern, 3Blue1Brown, LEMMiNO, Branch Education, Three.js, Canvas, 3D product launch, Claude Code skill, Codex skill" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Explainer Video" />
+  <meta property="og:site_name" content="SceneCode" />
   <meta property="og:title" content="${title}" />
-  <meta property="og:description" content="${description}" />
-  <meta property="og:url" content="${SITE_URL}" />
-  <meta property="og:image" content="${SITE_URL}og-cover.png" />
+  <meta property="og:description" content="${description}" />${ogUrlMeta}
+  <meta property="og:image" content="${socialImageUrl}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@CrazyKaomei" />
-  <meta name="twitter:creator" content="@AveryRunsAI" />
   <meta name="twitter:title" content="${title}" />
   <meta name="twitter:description" content="${description}" />
-  <meta name="twitter:image" content="${SITE_URL}og-cover.png" />
+  <meta name="twitter:image" content="${socialImageUrl}" />
   <script type="application/ld+json">${jsonLd}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root[data-theme="dark"] {
-      --bg: #09090b;
-      --bg-subtle: #101014;
-      --card: #121216;
-      --card-hover: #18181e;
-      --seg-bg: #16161b;
+      --bg: #0B0B0F;
+      --bg-subtle: #111116;
+      --card: #15151C;
+      --card-hover: #1B1B24;
+      --seg-bg: #111116;
       --seg-active: #272730;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(255, 255, 255, 0.18);
-      --ring: rgba(255, 255, 255, 0.04);
-      --fg: #fafafa;
-      --fg-secondary: #a1a1aa;
-      --fg-muted: #71717a;
-      --primary-bg: #fafafa;
-      --primary-fg: #09090b;
-      --dot: #10b981;
-      --hero-glow: radial-gradient(ellipse 72% 52% at 50% -12%, rgba(120, 119, 198, 0.15), transparent);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-hover: rgba(167, 139, 250, 0.45);
+      --ring: rgba(139, 92, 246, 0.14);
+      --fg: #F5F5F7;
+      --fg-secondary: #A1A1AA;
+      --fg-muted: #71717A;
+      --primary-bg: #8B5CF6;
+      --primary-fg: #F5F5F7;
+      --accent: #8B5CF6;
+      --accent-hover: #A78BFA;
+      --highlight: #F59E0B;
+      --dot: #00D6A0;
+      --hero-glow: radial-gradient(ellipse 72% 52% at 50% -12%, rgba(139, 92, 246, 0.18), transparent);
     }
     :root[data-theme="light"] {
       --bg: #f8f7f4;
@@ -242,15 +262,18 @@ ${hreflangs}
       --seg-bg: #ebe9e3;
       --seg-active: #ffffff;
       --border: rgba(20, 20, 19, 0.085);
-      --border-hover: rgba(20, 20, 19, 0.2);
+      --border-hover: rgba(139, 92, 246, 0.35);
       --ring: rgba(20, 20, 19, 0.03);
       --fg: #141413;
       --fg-secondary: #575651;
       --fg-muted: #8a8881;
       --primary-bg: #141413;
       --primary-fg: #f8f7f4;
-      --dot: #059669;
-      --hero-glow: radial-gradient(ellipse 72% 52% at 50% -12%, rgba(20, 20, 19, 0.045), transparent);
+      --accent: #8B5CF6;
+      --accent-hover: #A78BFA;
+      --highlight: #F59E0B;
+      --dot: #00D6A0;
+      --hero-glow: radial-gradient(ellipse 72% 52% at 50% -12%, rgba(139, 92, 246, 0.08), transparent);
     }
 
     * { box-sizing: border-box; }
@@ -259,7 +282,7 @@ ${hreflangs}
       padding: 0;
       background: var(--bg);
       color: var(--fg);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans", sans-serif;
+      font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans", sans-serif;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       overflow-x: hidden;
@@ -1170,11 +1193,11 @@ ${hreflangs}
 <body>
   <div class="topbar-wrap">
     <header class="topbar">
-      <a class="brand" href="./index.html" aria-label="Explainer Video">
-        <span class="brand-mark">
-          <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.8a1 1 0 0 1 1.52-.85l8 5.2a1 1 0 0 1 0 1.7l-8 5.2A1 1 0 0 1 4.5 13.2V2.8Z"/></svg>
+      <a class="brand" href="./index.html" aria-label="SceneCode">
+        <span class="brand-mark" style="background:transparent;padding:0;">
+          <img src="./logo.svg" width="24" height="24" alt="SceneCode" style="display:block;border-radius:6px;" />
         </span>
-        <span>Explainer Video</span>
+        <span style="font-weight:700;">Scene<em style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;">Code</em></span>
         <span class="brand-tag">MIT · ${styleCount}</span>
       </a>
       <nav id="media-tabs">
@@ -1186,11 +1209,10 @@ ${hreflangs}
         <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle theme">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
-        <a class="gh-btn" aria-label="Telegram community" href="https://t.me/explainerskill" target="_blank" rel="noopener">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-          <span>Community</span>
+        <a class="gh-btn" aria-label="Instagram" href="https://instagram.com/scenecode.in" target="_blank" rel="noopener">
+          <span>@scenecode.in</span>
         </a>
-        <a class="gh-btn" aria-label="GitHub" href="https://github.com/doorlessai/explainer-video" target="_blank" rel="noopener">
+        <a class="gh-btn" aria-label="GitHub" href="https://github.com/faizannn1m-bot/scenecode" target="_blank" rel="noopener">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
           <span>GitHub</span>
         </a>
@@ -1223,7 +1245,7 @@ ${hreflangs}
           </div>
           <div class="quick-pane" id="qpane-cli" style="display:none;">
             <div class="code-row">
-              <div class="cli-code" id="cli-cmd-text">npx skills add doorlessai/explainer-video</div>
+              <div class="cli-code" id="cli-cmd-text">npx skills add faizannn1m-bot/scenecode</div>
               <button class="copy-icon-btn" id="cli-copy" type="button" title="Copy">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               </button>
@@ -1234,7 +1256,7 @@ ${hreflangs}
 
       <div class="hero-stage-card">
         <div class="hero-stage-viewport" id="hero-viewport">
-          <video id="hero-video" src="./trailer/launch-trailer-16x9.mp4" poster="./og-cover.png" preload="metadata" muted loop playsinline></video>
+          <video id="hero-video" src="./trailer/launch-trailer-16x9.mp4" poster="./brand/social-preview.svg" preload="metadata" muted loop playsinline></video>
           <iframe id="hero-iframe" title="Featured Live 3D Stage"></iframe>
           <button class="sound-pill" id="hero-sound" type="button">
             <span id="hero-sound-label">Sound On</span>
@@ -1283,13 +1305,12 @@ ${hreflangs}
   </div>
 
   <footer class="footer">
-    <span>Explainer Video · MIT Open Source · $0 API Cost</span>
+    <span>SceneCode · Code it. Animate it. Tell stories. · MIT Open Source</span>
     <div style="display:flex;gap:18px;">
-      <a href="https://x.com/AveryRunsAI/status/2129862667384897708" target="_blank" rel="noopener">X Guide ↗</a>
-      <a href="https://x.com/AveryRunsAI" target="_blank" rel="noopener">@AveryRunsAI on X ↗</a>
-      <a href="https://t.me/explainerskill" target="_blank" rel="noopener">Telegram Community ↗</a>
-      <a href="https://github.com/doorlessai/stickman-video-director" target="_blank" rel="noopener">Stickman Video Director (11K+ ★) ↗</a>
-      <a href="https://github.com/doorlessai/explainer-video" target="_blank" rel="noopener">github.com/doorlessai/explainer-video ↗</a>
+      <a href="https://scenecode.in" target="_blank" rel="noopener">scenecode.in ↗</a>
+      <a href="https://instagram.com/scenecode.in" target="_blank" rel="noopener">@scenecode.in ↗</a>
+      <a href="https://github.com/faizannn1m-bot/scenecode" target="_blank" rel="noopener">github.com/faizannn1m-bot/scenecode ↗</a>
+      <a href="https://github.com/doorlessai/explainer-video" target="_blank" rel="noopener">Upstream: doorlessai/explainer-video ↗</a>
     </div>
   </footer>
 
@@ -1458,16 +1479,16 @@ ${hreflangs}
 
     function promptFor(s, aspect = "16:9") {
       const map = {
-        "zh-CN": \`用 explainer-video 的 \${s.id}（\${s.titleZh}）风格做一支 \${aspect} 视频，主题：\${s.demoTitleZh}\`,
-        ja: \`explainer-video の \${s.id}（\${s.titleEn}）スタイルで \${aspect} 動画を作成：\${s.demoTitleEn}\`,
-        ko: \`explainer-video의 \${s.id} (\${s.titleEn}) 스타일로 \${aspect} 영상을 제작해 줘: \${s.demoTitleEn}\`,
-        fr: \`Avec explainer-video, crée une vidéo \${aspect} dans le style \${s.id} (\${s.titleEn}) sur : \${s.demoTitleEn}\`,
-        "pt-BR": \`Usando explainer-video, crie um vídeo \${aspect} no estilo \${s.id} (\${s.titleEn}) sobre: \${s.demoTitleEn}\`,
-        tr: \`explainer-video ile \${s.id} (\${s.titleEn}) stilinde \${aspect} bir video oluştur: \${s.demoTitleEn}\`,
-        id: \`Gunakan explainer-video untuk membuat video \${aspect} dengan gaya \${s.id} (\${s.titleEn}) tentang: \${s.demoTitleEn}\`,
-        es: \`Usando explainer-video, crea un video \${aspect} con el estilo \${s.id} (\${s.titleEn}) sobre: \${s.demoTitleEn}\`,
+        "zh-CN": \`用 SceneCode 的 \${s.id}（\${s.titleZh}）风格做一支 \${aspect} 视频，主题：\${s.demoTitleZh}\`,
+        ja: \`SceneCode の \${s.id}（\${s.titleEn}）スタイルで \${aspect} 動画を作成：\${s.demoTitleEn}\`,
+        ko: \`SceneCode의 \${s.id} (\${s.titleEn}) 스타일로 \${aspect} 영상을 제작해 줘: \${s.demoTitleEn}\`,
+        fr: \`Avec SceneCode, crée une vidéo \${aspect} dans le style \${s.id} (\${s.titleEn}) sur : \${s.demoTitleEn}\`,
+        "pt-BR": \`Usando SceneCode, crie um vídeo \${aspect} no estilo \${s.id} (\${s.titleEn}) sobre: \${s.demoTitleEn}\`,
+        tr: \`SceneCode ile \${s.id} (\${s.titleEn}) stilinde \${aspect} bir video oluştur: \${s.demoTitleEn}\`,
+        id: \`Gunakan SceneCode untuk membuat video \${aspect} dengan gaya \${s.id} (\${s.titleEn}) tentang: \${s.demoTitleEn}\`,
+        es: \`Usando SceneCode, crea un video \${aspect} con el estilo \${s.id} (\${s.titleEn}) sobre: \${s.demoTitleEn}\`,
       };
-      return map[state.lang] || \`Using explainer-video, create a \${aspect} video in the \${s.titleEn} (\${s.id}) style about: \${s.demoTitleEn}\`;
+      return map[state.lang] || \`Using SceneCode, create a \${aspect} video in the \${s.titleEn} (\${s.id}) style about: \${s.demoTitleEn}\`;
     }
 
     function syncHeroStage() {
@@ -1570,8 +1591,8 @@ ${hreflangs}
         b.setAttribute("aria-pressed",String(on));
       }
       const community = document.querySelector(".gh-btn");
-      community.setAttribute("aria-label",zh ? "Telegram 社区" : "Telegram community");
-      community.querySelector("span").textContent = community.getAttribute("aria-label");
+      community.setAttribute("aria-label","Instagram @scenecode.in");
+      community.querySelector("span").textContent = "@scenecode.in";
       document.documentElement.lang = state.lang;
       langSelect.value = state.lang;
 
@@ -1738,7 +1759,7 @@ ${hreflangs}
         titleZh: "100+ YouTube 爆款频道纯代码复刻官方宣传片",
         demoTitleEn: "${styleCount} Pure-Code Motion Worlds",
         demoTitleZh: "${styleCount} 款纯代码动态影像引擎",
-        styleMd: "# Official 100+ YouTube Styles Launch Trailer\\n\\n40s studio-synced 102.86 BPM launch film: 3D Coverflow over 100+ waterfall -> interactive YouTube creator playlist + live 1-Prompt bar -> 100+ 3D ribbon wall finale (-14.01 LUFS).\\n\\nInstall Skill via skills.sh:\\n  npx skills add doorlessai/explainer-video",
+        styleMd: "# SceneCode Launch Trailer\\n\\nCode it. Animate it. Tell stories.\\n\\nInstall SceneCode skill via skills.sh:\\n  npx skills add faizannn1m-bot/scenecode",
       };
       state.mp4Url = "./trailer/launch-trailer-16x9.mp4";
       const mp4Btn = document.getElementById("m-mp4");

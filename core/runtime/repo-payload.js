@@ -1,5 +1,5 @@
 /**
- * explainer-video · core/runtime/repo-payload.js
+ * SceneCode · core/runtime/repo-payload.js
  * Decodes live repository / product metadata from `?payload=<base64url>` or `postMessage`
  * so flagship launch styles can turn ANY GitHub repo or URL into a personalized 3D launch film in real time.
  */
@@ -33,7 +33,7 @@ function decodeBase64UrlJson(raw) {
 export function normalizeRepoPayload(raw, defaults = {}) {
   if (!raw || typeof raw !== "object") return { ...defaults, isCustom: false };
   const owner = trimClean(raw.owner || defaults.owner || "open-source", 22);
-  const name = trimClean(raw.name || defaults.name || "explainer-video", 24);
+  const name = trimClean(raw.name || defaults.name || "scenecode", 24);
   const fullName = trimClean(raw.fullName || `${owner}/${name}`, 36);
   const starsNum = Number.isFinite(Number(raw.stars)) ? Math.max(0, Math.round(Number(raw.stars))) : (defaults.stars ?? 30000);
   const language = trimClean(raw.language || defaults.language || "TypeScript", 16);

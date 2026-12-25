@@ -1,6 +1,6 @@
-// explainer-video · scripts/i18n-packs.mjs
+// SceneCode · core/scripts/i18n-packs.mjs
 // Shared 9-language localization packs for both the Live 60fps Gallery (`docs/index.html`)
-// and the 9-language README suite (`README.md`, `README.<locale>.md`).
+// and the 9-language README suite (`README.md`, `docs/i18n/README.<locale>.md`).
 
 export const LOCALES = [
   { code: "en", label: "🇺🇸 EN", nativeName: "English", htmlLang: "en" },
@@ -16,12 +16,12 @@ export const LOCALES = [
 
 export const SITE_PACKS = {
   en: {
-    pill: "MIT Open Source · 100+ YouTube styles · $0 API cost",
-    h1: "Replicate the styles of <em>100+ iconic YouTube 3D & animation channels</em> in pure code.",
-    desc: "From Vox and Kurzgesagt to Fern and 3Blue1Brown, explore 132 deterministic templates, including 32 for developer 3D launches, CLI demos and Shorts. $0 AI generation cost.",
+    pill: "MIT Open Source · 100+ YouTube styles · Local Pure Code",
+    h1: "100+ iconic YouTube animation styles. <em>Recreated in code.</em>",
+    desc: "SceneCode is a code-powered animation toolkit with 132 deterministic Three.js, WebGL & Canvas templates (including 32 for developer 3D launches, CLI demos & Shorts). Rendered locally with AI coding agents.",
     tabAgent: "AI Agent Install",
     tabCli: "skills.sh CLI",
-    agentCmd: "Install https://github.com/doorlessai/explainer-video and read skills/explainer-video/SKILL.md",
+    agentCmd: "Install https://github.com/faizannn1m-bot/scenecode and read skills/scenecode/SKILL.md",
     search: "Search 100+ YouTube channels",
     categories: "Collections",
     featuredNav: "✦ Flagship 3D Worlds",
@@ -63,7 +63,7 @@ export const SITE_PACKS = {
     desc: "从 Vox 的新闻地图到 Kurzgesagt 的矢量科普，再到 Fern 的三维纪录片和 3Blue1Brown 的数学动画。共 132 款确定性模板，含 32 款开发者 3D 产品发布、命令行演示和 Shorts 模板。",
     tabAgent: "AI 一句话安装",
     tabCli: "CLI 一键安装 (skills.sh)",
-    agentCmd: "帮我安装这个 Skill: https://github.com/doorlessai/explainer-video 安装后读取 skills/explainer-video/SKILL.md",
+    agentCmd: "帮我安装 SceneCode: https://github.com/faizannn1m-bot/scenecode 安装后读取 skills/scenecode/SKILL.md",
     search: "搜索 100+ 个 YouTube 频道",
     categories: "风格分类",
     featuredNav: "✦ 镇馆三维奇观",
@@ -105,7 +105,7 @@ export const SITE_PACKS = {
     desc: "Vox、Kurzgesagt、Fern、3Blue1Brown などの映像スタイルを収録。全 132 種の決定論的テンプレートのうち、32 種は開発者向けの 3D 製品発表、CLI デモ、ショート動画用です。AI による画像・動画生成費用は $0。",
     tabAgent: "AI 自動インストール",
     tabCli: "CLI 導入 (skills.sh)",
-    agentCmd: "この Skill をインストールして skills/explainer-video/SKILL.md を読んで: https://github.com/doorlessai/explainer-video",
+    agentCmd: "SceneCode をインストールして skills/scenecode/SKILL.md を読んで: https://github.com/faizannn1m-bot/scenecode",
     search: "YouTube 100+ チャンネルを検索",
     categories: "カテゴリー",
     featuredNav: "✦ 代表 3D ワールド",
@@ -147,7 +147,7 @@ export const SITE_PACKS = {
     desc: "Vox, Kurzgesagt, Fern, 3Blue1Brown의 영상 스타일을 만나 보세요. 총 132개의 결정론적 템플릿 중 32개는 개발자용 3D 제품 출시 영상, CLI 데모, 쇼츠를 위한 템플릿입니다. AI 이미지 및 동영상 생성 비용은 $0입니다.",
     tabAgent: "AI 자동 설치",
     tabCli: "CLI 설치 (skills.sh)",
-    agentCmd: "이 Skill을 설치하고 skills/explainer-video/SKILL.md 를 읽어줘: https://github.com/doorlessai/explainer-video",
+    agentCmd: "SceneCode를 설치하고 skills/scenecode/SKILL.md 를 읽어줘: https://github.com/faizannn1m-bot/scenecode",
     search: "YouTube 채널 100+ 검색",
     categories: "카테고리",
     featuredNav: "✦ 대표 3D 월드",
@@ -189,7 +189,7 @@ export const SITE_PACKS = {
     desc: "Retrouvez les styles de Vox, Kurzgesagt, Fern et 3Blue1Brown parmi 132 modèles déterministes, dont 32 pour les lancements de produits en 3D, les démos en ligne de commande et les Shorts. La génération d’images et de vidéos par IA coûte 0 $.",
     tabAgent: "Installation Agent IA",
     tabCli: "CLI (skills.sh)",
-    agentCmd: "Installe ce Skill : https://github.com/doorlessai/explainer-video puis lis skills/explainer-video/SKILL.md",
+    agentCmd: "Installe SceneCode : https://github.com/faizannn1m-bot/scenecode puis lis skills/scenecode/SKILL.md",
     search: "100+ chaînes YouTube à explorer",
     categories: "Catégories",
     featuredNav: "✦ Mondes 3D Phares",
@@ -231,7 +231,7 @@ export const SITE_PACKS = {
     desc: "Explore os estilos de Vox, Kurzgesagt, Fern e 3Blue1Brown. São 132 modelos determinísticos, com 32 opções para lançamentos em 3D, demonstrações de CLI e Shorts para desenvolvedores. Custo de geração de imagens e vídeos por IA de US$ 0.",
     tabAgent: "Instalar via Agente",
     tabCli: "CLI (skills.sh)",
-    agentCmd: "Instale este Skill: https://github.com/doorlessai/explainer-video e leia skills/explainer-video/SKILL.md",
+    agentCmd: "Instale SceneCode: https://github.com/faizannn1m-bot/scenecode e leia skills/scenecode/SKILL.md",
     search: "Buscar em 100+ canais YouTube",
     categories: "Categorias",
     featuredNav: "✦ Mundos 3D em Destaque",
@@ -273,7 +273,7 @@ export const SITE_PACKS = {
     desc: "Vox, Kurzgesagt, Fern ve 3Blue1Brown gibi kanalların stillerini keşfedin. 132 deterministik şablonun 32’si geliştiricilere yönelik 3D ürün lansmanları, CLI demoları ve Shorts videoları içindir. Yapay zekâyla görsel ve video üretim maliyeti $0.",
     tabAgent: "AI Ajan Kurulumu",
     tabCli: "CLI Kurulumu (skills.sh)",
-    agentCmd: "Bu Skill'i kur: https://github.com/doorlessai/explainer-video ve skills/explainer-video/SKILL.md dosyasını oku",
+    agentCmd: "SceneCode'u kur: https://github.com/faizannn1m-bot/scenecode ve skills/scenecode/SKILL.md dosyasını oku",
     search: "100+ YouTube kanalında ara",
     categories: "Kategoriler",
     featuredNav: "✦ Öne Çıkan 3D Dünyalar",
@@ -315,7 +315,7 @@ export const SITE_PACKS = {
     desc: "Jelajahi gaya Vox, Kurzgesagt, Fern, dan 3Blue1Brown. Tersedia 132 templat deterministik, termasuk 32 untuk peluncuran produk 3D, demo CLI, dan Shorts bagi pengembang. Biaya pembuatan gambar dan video dengan AI sebesar $0.",
     tabAgent: "Instal via Agen AI",
     tabCli: "CLI (skills.sh)",
-    agentCmd: "Instal Skill ini: https://github.com/doorlessai/explainer-video lalu baca skills/explainer-video/SKILL.md",
+    agentCmd: "Instal SceneCode: https://github.com/faizannn1m-bot/scenecode lalu baca skills/scenecode/SKILL.md",
     search: "Cari di 100+ channel YouTube",
     categories: "Kategori",
     featuredNav: "✦ Dunia 3D Unggulan",
@@ -357,7 +357,7 @@ export const SITE_PACKS = {
     desc: "Explora los estilos de Vox, Kurzgesagt, Fern y 3Blue1Brown. Hay 132 plantillas deterministas, incluidas 32 para lanzamientos en 3D, demostraciones de CLI y Shorts para desarrolladores. El coste de generar imágenes y vídeos con IA es de $0.",
     tabAgent: "Instalar con Agente IA",
     tabCli: "CLI (skills.sh)",
-    agentCmd: "Instala este Skill: https://github.com/doorlessai/explainer-video y lee skills/explainer-video/SKILL.md",
+    agentCmd: "Instala SceneCode: https://github.com/faizannn1m-bot/scenecode y lee skills/scenecode/SKILL.md",
     search: "Buscar en 100+ canales YouTube",
     categories: "Categorías",
     featuredNav: "✦ Mundos 3D Destacados",
@@ -397,65 +397,72 @@ export const SITE_PACKS = {
 
 export const README_PACKS = {
   en: {
-    studioLead: "Recreate the visual styles of 100+ viral YouTube channels in pure code — $0 AI video cost.",
-    workflowLine: "💬 **One prompt** → 🎨 **Pick from 100+ viral YouTube styles** → 🎬 **Finished 1080p MP4 (voice, captions & sound)**",
-    studioSub: "132 deterministic `Three.js`, `WebGL` & `Canvas` templates — **100+ inspired by top YouTube explainer channels** (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) plus **32 for SaaS 3D launches, CLI demos & Shorts**. Render crisp 1080p MP4s locally with **Claude Code**, **Codex**, **Google Antigravity** or **Cursor**.",
-    watchWithSound: "▶ Watch with Sound & Try 100+ Styles Live ↗",
-    nav: ["Browse 100+ Styles Live ↗", "Quick Start", "132 Styles", "FAQ", "Roadmap", "Community"],
-    guideNav: "X Guide",
-    whyHeading: "## Why Explainer Video?",
-    whyTable: `| Approach | Text & Data Accuracy | Cost per Video | Effort & Style Library |
+    studioLead: "100+ iconic YouTube animation styles. Recreated in code.",
+    workflowLine: "💬 **One prompt** → 🎨 **Pick from 132 deterministic code styles** → 🎬 **Local 1080p MP4 (voice, captions & -14 LUFS audio)**",
+    studioSub: "**SceneCode** is a code-powered animation toolkit that helps creators and developers produce cinematic 2D and 3D explainer videos using **132 deterministic `Three.js`, `WebGL`, `SVG` & `Canvas` templates** — **100 inspired by iconic YouTube channels** (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) plus **32 for developer 3D launches, CLI demos & Shorts**. Direct and render locally with **Claude Code**, **OpenAI Codex**, **Google Antigravity**, **Cursor**, or **Gemini CLI**.",
+    watchWithSound: "▶ Open Local Studio Gallery (docs/index.html)",
+    nav: ["Styles", "Quick Start", "Architecture", "FAQ", "License"],
+    guideNav: "scenecode.in",
+    whyHeading: "## Why SceneCode?",
+    whyTable: `| Approach | Text & Data Accuracy | Rendering Model | Effort & Style Library |
 | :--- | :--- | :--- | :--- |
-| **AI Video Models** (Sora / Runway / Kling) | Garbled text, hallucinated numbers & charts | $5 – $30 / video (gacha retries) | Unpredictable look; changing 1 word means re-rolling |
-| **Coding from Scratch** (Remotion / Manim) | Crisp programmatic text | $0 | Hours of manual scene & camera scaffolding |
-| **Explainer Video (This Skill)** | **Crisp 1080p 3D & Canvas + auto overlap QA** | **$0 API bills** | **1 prompt picks from 100+ battle-tested YouTube channel styles** |`,
-    featuredHeading: "## Viral YouTube Styles, Recreated in Code",
-    featuredQuote: "The signature 3D & motion aesthetics behind YouTube's biggest faceless and explainer channels — built 100% in Three.js and Canvas with zero AI video hallucinations. Click any card to preview live and grab the prompt:",
+| **Cloud AI Video Models** (Sora / Runway / Kling) | Garbled text, hallucinated numbers & charts | Cloud video-generation credits per retry | Unpredictable look; changing 1 word means re-rolling |
+| **Coding from Scratch** (Remotion / Manim) | Crisp programmatic text | Local deterministic render | Hours of manual scene & camera scaffolding |
+| **SceneCode (This Toolkit)** | **Crisp 1080p 3D & Canvas + auto overlap QA** | **100% local deterministic code render** | **132 ready-to-direct templates across 8 categories** |`,
+    featuredHeading: "## Animation Style Showcase",
+    featuredQuote: "Signature 2D and 3D motion aesthetics inspired by iconic YouTube explainer channels — built 100% in deterministic Three.js and Canvas code. Click any style to open its director spec:",
     expandDrawerHint: "Click to expand animated previews",
-    quickHeading: "## Quick Start",
-    quickIntro: "Works locally with **Claude Code**, **OpenAI Codex**, **Google Antigravity**, and **Cursor** — no paid image or video API keys needed.",
-    step1Title: "### 1. Install via your coding agent",
-    step1Desc: "Send this single prompt to your agent:",
-    installPrompt: `Help me install https://github.com/doorlessai/explainer-video — clone it, run npm install, connect skills/explainer-video, and read SKILL.md.`,
-    skillsShDesc: "Or install in one command via [skills.sh](https://skills.sh):",
-    step2Title: "### 2. Describe the film you want",
-    promptYoutubeLabel: "YouTube 3D & Animation Explainer:",
-    createPrompt: `Using explainer-video, create a 25-second 16:9 film in the wealth-scale-skyscraper style comparing $1M vs $1B in physical height, with narration, captions, Foley, and -14 LUFS 1080p MP4 output.`,
+    quickHeading: "## Quick Start (2 Steps)",
+    quickIntro: "SceneCode works locally with **Claude Code**, **OpenAI Codex**, **Google Antigravity**, **Cursor**, and **Gemini CLI**. It is **not** a cloud AI video-generation platform — all animation and rendering run on your local machine.",
+    step1Title: "### STEP 1 — Install SceneCode",
+    step1Desc: "Clone the repository (`https://github.com/faizannn1m-bot/scenecode`), run `npm install`, connect `skills/scenecode` to your coding agent, or send this prompt to your agent:",
+    installPrompt: `Help me install SceneCode — clone the SceneCode repository, run npm install, connect the skills/scenecode skill to my coding agent, and read SKILL.md.`,
+    skillsShDesc: "Or install the skill via [skills.sh](https://skills.sh) once published:",
+    step2Title: "### STEP 2 — Create your first video",
+    promptYoutubeLabel: "Official SceneCode Demonstration Prompt (`wealth-scale-skyscraper`):",
+    createPrompt: `Using SceneCode, create a cinematic 25-second, 16:9 3D explainer video in the "wealth-scale-skyscraper" style.
+
+Topic: How Many Million-Dollar Cubes Make a Billion?
+
+Visually demonstrate how 1,000 cubes representing $1 million each combine into $1 billion. Arrange them in a 10 × 10 × 10 formation, then compare their combined volume with a single billion-dollar cube. Use $100 bills as the consistent physical reference and ensure all scale comparisons are mathematically accurate.
+
+Include cinematic camera movements, realistic 3D environments, engaging narration, synchronized captions, immersive Foley and background sound design.
+
+Output: Professionally rendered 1920×1080 MP4, 16:9, with audio normalized to -14 LUFS.`,
     promptLaunchLabel: "Developer Product / Open-Source 3D Launch:",
-    launchCreatePrompt: `Using explainer-video, read the core highlights of my project and direct a 20-second 16:9 3D product launch film in the saas-spatial-tour or macbook-3d-showcase style, export 1080p MP4.`,
-    manualDetailsSummary: "Manual CLI setup (Antigravity / Claude Code / Codex / Cursor)",
-    catalogHeading: "## Full Catalog — 132 Styles Across 8 Collections",
-    catalogIntro: "Every template natively reframes for **`16:9`** and **`9:16`** — click any collection below to expand animated previews:",
+    launchCreatePrompt: `Using SceneCode, read the core highlights of my project and direct a 20-second 16:9 3D product launch film in the saas-spatial-tour or macbook-3d-showcase style, export 1080p MP4.`,
+    manualDetailsSummary: "Manual CLI & Agent Setup (Claude Code / Codex / Google Antigravity / Cursor)",
+    catalogHeading: "## Complete Style Catalogue — 132 Templates Across 8 Collections",
+    catalogIntro: "Every template natively adapts between **`16:9`** (`1920×1080`) and **`9:16`** (`1080×1920`) — click any collection below to inspect all styles:",
     faqHeading: "## FAQ",
     faqs: [
       [
-        "Is this really 100% free with $0 image/video API cost?",
-        "Yes — MIT open-source with zero subscriptions. Every frame renders deterministically in local headless Chromium (`Three.js`, `WebGL`, `Canvas`, `CSS3`) and mixes locally via FFmpeg + procedural Foley + free neural `edge-tts`, so **rendering 1080p videos costs $0 in third-party image or video API bills**."
+        "Is SceneCode a cloud AI video generator?",
+        "No. **SceneCode is NOT an AI video-generation platform.** It does not use cloud video-generation models. Your AI coding agent writes and customizes deterministic HTML/JS/Three.js scenes, and your local machine renders every frame in headless Chromium (`playwright-core`) and mixes audio locally with Python and FFmpeg."
       ],
       [
-        "How does it compare to AI video models (Sora/Runway) or Remotion/Manim?",
-        "**AI video models** garble text, hallucinate numbers, and charge per retry. **Remotion & Manim** require building scenes from scratch. **`explainer-video`** equips your coding agent with 132 art-directed 3D & editorial worlds plus automated `readcheck` overlap QA — crisp typography, accurate data, and instant re-renders."
+        "How does SceneCode compare to AI video models or writing Remotion/Manim from scratch?",
+        "**Cloud AI video models** often garble text, hallucinate numbers, and charge per generation. **Remotion & Manim** require scaffolding every camera, material, and layout from zero. **SceneCode** equips your coding agent with 132 art-directed 2D & 3D templates plus automated `readcheck` overlap QA — crisp typography, deterministic math, and instant local re-renders."
       ],
       [
-        "Can I monetize rendered videos on YouTube (YPP) and TikTok?",
-        "Yes. Rendered MP4s are 100% yours under MIT, combining bespoke scripts, custom 3D camera choreography, and original voiceover rather than recycled stock clips. Final YPP / Creator Rewards approval always depends on your overall channel and original commentary."
+        "Can I use rendered videos commercially on YouTube and social platforms?",
+        "Yes. Rendered MP4s are yours under the MIT License, built from deterministic code, custom camera choreography, and your own script or voiceover."
       ],
       [
         "Do I need Three.js experience or a dedicated GPU?",
-        "No. You pick a style ID and describe the topic; your agent writes the scene parameters, runs `readcheck` QA, and exports the MP4 on any modern Apple Silicon or standard laptop."
+        "No. Pick a style ID and describe your topic; your coding agent adapts the scene parameters, runs `readcheck.mjs` QA, and exports the 1080p MP4 via `build-film.mjs` on standard laptops."
       ],
       [
-        "Does every style support both 16:9 horizontal and 9:16 vertical?",
-        "Yes. All 132 templates support `16:9` (1920×1080) and `9:16` (1080×1920). The automated `readcheck` suite checks text bounds and collisions in both formats."
+        "Does every style support both 16:9 landscape and 9:16 vertical?",
+        "Yes. All 132 templates support `16:9` (`1920×1080`) and `9:16` (`1080×1920`) using `st.isPortrait` and `st.safe`, verified by `readcheck.mjs`."
       ]
     ],
     roadmapHeading: "## Roadmap",
-    roadmapIntro: "Open-source milestones on the road to 10,000 GitHub Stars:",
+    roadmapIntro: "SceneCode toolkit milestones:",
     milestones: [
-      ["x", "v4.0 Release", "100+ YouTube 3D & animation styles, developer launches, live 60fps gallery and skills.sh 1-command install"],
-      [" ", "3,000 Stars", "50+ high-retention narrative blueprints (investigative, macro iceberg, SaaS launch)"],
-      [" ", "6,000 Stars", "Visual web timeline — scrub beats, adjust camera curves & export MP4 in the browser"],
-      [" ", "10,000 Stars", "Multi-chapter long-form documentary assembly (10–20 min automated pacing)"],
+      ["x", "v4.0 SceneCode Release", "132 deterministic 2D & 3D templates (100 YouTube benchmark styles + 32 dev launches), skills/scenecode skill, MCP Studio, and local 1080p renderer"],
+      [" ", "Narrative Blueprints", "Expanded multi-beat story blueprints for investigative, macro scale, and product launch films"],
+      [" ", "Browser Timeline", "Interactive beat scrubber and camera curve inspector inside the local studio"],
     ],
     communityHeading: "## Community & Style Requests",
     communityBody: `Want a specific YouTube channel's visual style added next, or built a video with this skill? Join our **[Telegram Community](https://t.me/explainerskill)**:
@@ -465,8 +472,8 @@ export const README_PACKS = {
 
 🔔 **Follow [@AveryRunsAI](https://x.com/AveryRunsAI) on X for step-by-step tutorials, pure-code 3D video workflows, and faceless channel growth tips.**`,
     sisterText: "Need **character-led 2D stick-figure storytelling** instead of 3D & motion graphics? Explore our **11,000+ ★** sister project [**`doorlessai/stickman-video-director`**](https://github.com/doorlessai/stickman-video-director) ([Stickman Telegram](https://t.me/stickmanskill)).",
-    licenseHeading: "## License",
-    licenseText: "Released under the [MIT License](LICENSE). Free for personal and commercial use.",
+    licenseHeading: "## Licence & Attribution",
+    licenseText: "Released under the [MIT License](LICENSE). SceneCode is built on the open-source `doorlessai/explainer-video` engine (Copyright © 2026 Crazy Mei, MIT License); all original copyright notices and upstream attributions are preserved.",
   },
   "zh-CN": {
     studioLead: "用纯代码 1:1 复刻 100+ 爆款 YouTube 3D 与动画频道画风（$0 生图账单）。",
@@ -480,7 +487,7 @@ export const README_PACKS = {
 | :--- | :--- | :--- | :--- |
 | **AI 视频大模型**（Sora / 可灵 / Runway） | 文字、数字与图表经常乱码变形 | $5 – $30 / 条（反复抽卡） | 风格不可控，改一个字要重新生成 |
 | **从零手写代码**（Remotion / Manim） | 文字锐利精准 | $0 | 需自己写几百行场景与镜头代码 |
-| **Explainer Video（本仓库）** | **1080p 纯代码矢量/3D，文字零乱码 + 自动防遮挡质检** | **$0 API 账单** | **1 句提示词直接套用 100+ 成熟油管频道画风** |`,
+| **SceneCode（本仓库）** | **1080p 纯代码矢量/3D，文字零乱码 + 自动防遮挡质检** | **$0 API 账单** | **1 句提示词直接套用 100+ 成熟油管频道画风** |`,
     featuredHeading: "## 热门 YouTube 画风实机展示",
     featuredQuote: "百万至千万级订阅频道的标志性 3D 与动画视觉，全部由纯代码实时渲染，零乱码、零抽卡。点击任意动图即可在线预览并复制提示词：",
     expandDrawerHint: "点击展开动图预览",
@@ -488,13 +495,13 @@ export const README_PACKS = {
     quickIntro: "原生适配 **Claude Code**、**OpenAI Codex**、**Google Antigravity** 与 **Cursor**，无需配置任何付费生图或生视频 API Key。",
     step1Title: "### 1. 发一句话交给编程 Agent 安装",
     step1Desc: "复制以下内容直接发给你的 AI 助手：",
-    installPrompt: `帮我安装 https://github.com/doorlessai/explainer-video ，克隆仓库并执行 npm install，挂载 skills/explainer-video 后读取 SKILL.md。`,
+    installPrompt: `帮我安装 https://github.com/faizannn1m-bot/scenecode ，克隆仓库并执行 npm install，挂载 skills/scenecode 后读取 SKILL.md。`,
     skillsShDesc: "或通过 [skills.sh](https://skills.sh) 在终端一行命令安装：",
     step2Title: "### 2. 用自然语言描述你要拍的短片",
     promptYoutubeLabel: "场景 A · 油管爆款 3D / 动画科普短片：",
-    createPrompt: `用 explainer-video 的 wealth-scale-skyscraper（百万与十亿美元三维高塔）风格做一条 25 秒 16:9 短片，直观对比 100 万与 10 亿美元的物理高度差，包含旁白、同步字幕与拟音混音，导出 1080p MP4。`,
+    createPrompt: `用 SceneCode 的 wealth-scale-skyscraper（百万与十亿美元三维高塔）风格做一条 25 秒 16:9 短片，直观对比 100 万与 10 亿美元的物理高度差，包含旁白、同步字幕与拟音混音，导出 1080p MP4。`,
     promptLaunchLabel: "场景 B · 开发者产品 / 开源项目 3D 发布短片：",
-    launchCreatePrompt: `用 explainer-video 读取我这个项目的核心亮点，选 saas-spatial-tour 或 macbook-3d-showcase 画风定制拍一条 20 秒 16:9 的 3D 产品发布短片，导出 1080p MP4。`,
+    launchCreatePrompt: `用 SceneCode 读取我这个项目的核心亮点，选 saas-spatial-tour 或 macbook-3d-showcase 画风定制拍一条 20 秒 16:9 的 3D 产品发布短片，导出 1080p MP4。`,
     manualDetailsSummary: "手动命令行安装（Antigravity / Claude Code / Codex / Cursor）",
     catalogHeading: "## 完整目录 — 8 大系列共 132 款纯代码风格",
     catalogIntro: "全部 132 款模板原生适配 **`16:9` 横屏** 与 **`9:16` 竖屏**——点击下方任意分类即可展开动图预览：",
@@ -506,7 +513,7 @@ export const README_PACKS = {
       ],
       [
         "它和 AI 视频大模型（Sora/可灵）或手写 Remotion/Manim 有什么区别？",
-        "**AI 视频模型**遇到价格数字、代码图表与中英排版极易乱码且抽卡昂贵；**Remotion / Manim** 需要从零手写大量脚手架。**`explainer-video`** 直接为 Agent 预置 132 座艺术指导级三维与社论动效世界，自带 `readcheck` 防遮挡质检——文字锐利精准，改词秒级重渲。"
+        "**AI 视频模型**遇到价格数字、代码图表与中英排版极易乱码且抽卡昂贵；**Remotion / Manim** 需要从零手写大量脚手架。**`SceneCode`** 直接为 Agent 预置 132 座艺术指导级三维与社论动效世界，自带 `readcheck` 防遮挡质检——文字锐利精准，改词秒级重渲。"
       ],
       [
         "生成的视频可以在 YouTube (YPP)、B站、抖音开通收益变现吗？",
@@ -538,7 +545,7 @@ export const README_PACKS = {
 🔔 **在 X 上关注 [@AveryRunsAI](https://x.com/AveryRunsAI)，获取最新实操教程、纯代码 3D 视频工作流与频道增长技巧。**`,
     sisterText: "如果需要**角色表演驱动的 2D 火柴人叙事动画**，欢迎查看我们的 **11,000+ ★** 姊妹开源项目 [**`doorlessai/stickman-video-director`**](https://github.com/doorlessai/stickman-video-director)（[火柴人 TG 群](https://t.me/stickmanskill)）。",
     licenseHeading: "## 许可证",
-    licenseText: "基于 [MIT License](LICENSE) 开源，个人与商业项目均可免费自由使用。",
+    licenseText: "基于 [MIT License](LICENSE) 开源，个人与商业项目均可免费自由使用。SceneCode 基于开源项目 `doorlessai/explainer-video`（Copyright © 2026 Crazy Mei, MIT License）构建并保留原始版权声明。",
   },
 };
 
@@ -550,25 +557,25 @@ const EXTRA_README_LOCALES = {
     watchWithSound: "▶ 音声付きで視聴 & 100+ スタイルをライブ体験 ↗",
     nav: ["全スタイルをプレビュー ↗", "クイックスタート", "全132スタイル", "FAQ", "ロードマップ", "コミュニティ"],
     guideNav: "Xのガイド",
-    whyHeading: "## なぜ Explainer Video なのか？",
+    whyHeading: "## なぜ SceneCode なのか？",
     whyTable: `| アプローチ | 文字・数値の正確性 | 1本あたりのコスト | 制作工数・スタイル数 |
 | :--- | :--- | :--- | :--- |
 | **動画生成AI**（Sora / Runway / Kling） | 文字化けや数値・グラフの破綻が多い | $5 – $30 / 本（ガチャ再生成） | 画風が安定せず修正コストが高い |
 | **ゼロから実装**（Remotion / Manim） | 文字がくっきり正確 | $0 | シーン・カメラ実装に毎回長いコードが必要 |
-| **Explainer Video（本スキル）** | **1080p 純粋コード生成 + 自動重複チェック** | **$0 API 課金** | **1プロンプトで 100+ の人気 YouTube 画風を即適用** |`,
+| **SceneCode（本スキル）** | **1080p 純粋コード生成 + 自動重複チェック** | **$0 API 課金** | **1プロンプトで 100+ の人気 YouTube 画風を即適用** |`,
     featuredHeading: "## 人気 YouTube 映像スタイルをコードで再現",
     featuredQuote: "登録者数百万〜数千万規模の解説・ドキュメンタリーチャンネルの映像表現を Three.js と Canvas で完全再現。カードをクリックしてライブプレビュー & プロンプトをコピー：",
     expandDrawerHint: "クリックしてプレビューを展開",
     quickHeading: "## クイックスタート",
     step1Title: "### 1. AI エージェント経由で導入",
     step1Desc: "以下の1文をエージェントに送信：",
-    installPrompt: `https://github.com/doorlessai/explainer-video をクローンして npm install を実行し、skills/explainer-video/SKILL.md を読み込んでください。`,
+    installPrompt: `https://github.com/faizannn1m-bot/scenecode をクローンして npm install を実行し、skills/scenecode/SKILL.md を読み込んでください。`,
     skillsShDesc: "または [skills.sh](https://skills.sh) で1行インストール：",
     step2Title: "### 2. 作りたい映像を自然言語で指示",
     promptYoutubeLabel: "YouTube 3D・アニメーション解説動画：",
-    createPrompt: `explainer-video の wealth-scale-skyscraper スタイルで、100万ドルと10億ドルの高さを3Dで比較する25秒の 16:9 解説動画を作成し、ナレーション・字幕・効果音付き 1080p MP4 で書き出してください。`,
+    createPrompt: `SceneCode の wealth-scale-skyscraper スタイルで、100万ドルと10億ドルの高さを3Dで比較する25秒の 16:9 解説動画を作成し、ナレーション・字幕・効果音付き 1080p MP4 で書き出してください。`,
     promptLaunchLabel: "開発者向け製品・OSS の 3D ローンチ映像：",
-    launchCreatePrompt: `explainer-video でこのプロジェクトの主な特徴を読み取り、saas-spatial-tour または macbook-3d-showcase スタイルで20秒の 16:9 3D 製品発表動画を作成して 1080p MP4 で書き出してください。`,
+    launchCreatePrompt: `SceneCode でこのプロジェクトの主な特徴を読み取り、saas-spatial-tour または macbook-3d-showcase スタイルで20秒の 16:9 3D 製品発表動画を作成して 1080p MP4 で書き出してください。`,
     catalogHeading: "## 全132スタイル一覧（8コレクション）",
     catalogIntro: "すべて **`16:9`**・**`9:16`** 両対応——下のカテゴリーをクリックしてプレビューを展開：",
     faqHeading: "## よくある質問 (FAQ)",
@@ -589,25 +596,25 @@ const EXTRA_README_LOCALES = {
     watchWithSound: "▶ 사운드 켜고 시청 & 100+ 스타일 라이브 체험 ↗",
     nav: ["전체 스타일 미리보기 ↗", "빠른 시작", "132가지 스타일", "FAQ", "로드맵", "커뮤니티"],
     guideNav: "X 가이드",
-    whyHeading: "## 왜 Explainer Video 인가요?",
+    whyHeading: "## 왜 SceneCode 인가요?",
     whyTable: `| 방식 | 텍스트·데이터 정확도 | 영상당 비용 | 작업량 & 스타일 라이브러리 |
 | :--- | :--- | :--- | :--- |
 | **AI 영상 모델** (Sora / Runway / Kling) | 글자 깨짐 및 수치·차트 왜곡 빈번 | $5 – $30 / 회 (반복 뽑기) | 스타일 유지 불가, 수정 시 전체 재생성 |
 | **직접 코딩** (Remotion / Manim) | 선명하고 정확한 텍스트 | $0 | 씬과 카메라 구성을 매번 수백 줄 코딩 |
-| **Explainer Video (본 스킬)** | **1080p 코드 렌더링 + 자동 겹침 QA** | **$0 API 요금** | **프롬프트 1줄로 100+ 검증된 YouTube 화풍 즉시 적용** |`,
+| **SceneCode (본 스킬)** | **1080p 코드 렌더링 + 자동 겹침 QA** | **$0 API 요금** | **프롬프트 1줄로 100+ 검증된 YouTube 화풍 즉시 적용** |`,
     featuredHeading: "## 코드로 재현한 인기 YouTube 영상 스타일",
     featuredQuote: "수백만 구독자 해설·다큐멘터리 채널의 시그니처 3D 및 모션 그래픽을 Three.js와 Canvas 코드만으로 구현했습니다. 카드를 클릭해 실시간 미리보기 및 프롬프트를 복사하세요:",
     expandDrawerHint: "클릭하여 미리보기 펼치기",
     quickHeading: "## 빠른 시작",
     step1Title: "### 1. 코딩 에이전트로 설치",
     step1Desc: "아래 메시지를 에이전트에게 전송하세요:",
-    installPrompt: `https://github.com/doorlessai/explainer-video 저장소를 클론하고 npm install 실행 후 skills/explainer-video/SKILL.md 를 읽어줘.`,
+    installPrompt: `https://github.com/faizannn1m-bot/scenecode 저장소를 클론하고 npm install 실행 후 skills/scenecode/SKILL.md 를 읽어줘.`,
     skillsShDesc: "또는 [skills.sh](https://skills.sh)로 명령어 한 줄 설치:",
     step2Title: "### 2. 원하는 영상을 자연어로 설명",
     promptYoutubeLabel: "YouTube 3D · 애니메이션 해설 영상:",
-    createPrompt: `explainer-video의 wealth-scale-skyscraper 스타일로 100만 달러와 10억 달러의 물리적 높이를 비교하는 25초 16:9 영상을 내레이션, 자막, 효과음과 함께 1080p MP4로 제작해 줘.`,
+    createPrompt: `SceneCode의 wealth-scale-skyscraper 스타일로 100만 달러와 10억 달러의 물리적 높이를 비교하는 25초 16:9 영상을 내레이션, 자막, 효과음과 함께 1080p MP4로 제작해 줘.`,
     promptLaunchLabel: "개발자 제품 · 오픈소스 3D 런칭 영상:",
-    launchCreatePrompt: `explainer-video로 내 프로젝트의 핵심 특징을 읽고 saas-spatial-tour 또는 macbook-3d-showcase 스타일로 20초 16:9 3D 제품 출시 영상을 1080p MP4로 만들어 줘.`,
+    launchCreatePrompt: `SceneCode로 내 프로젝트의 핵심 특징을 읽고 saas-spatial-tour 또는 macbook-3d-showcase 스타일로 20초 16:9 3D 제품 출시 영상을 1080p MP4로 만들어 줘.`,
     catalogHeading: "## 전체 카탈로그 — 8개 컬렉션 132가지 스타일",
     catalogIntro: "모든 템플릿이 **`16:9`** · **`9:16`** 화면을 네이티브 지원합니다 — 아래 컬렉션을 클릭해 미리보기를 펼쳐 보세요:",
     faqHeading: "## 자주 묻는 질문 (FAQ)",
@@ -634,13 +641,13 @@ const EXTRA_README_LOCALES = {
     quickHeading: "## Démarrage Rapide",
     step1Title: "### 1. Installer via votre agent de code",
     step1Desc: "Envoyez ce message à votre agent :",
-    installPrompt: `Installe https://github.com/doorlessai/explainer-video : clone le dépôt, lance npm install, connecte skills/explainer-video et lis SKILL.md.`,
+    installPrompt: `Installe https://github.com/faizannn1m-bot/scenecode : clone le dépôt, lance npm install, connecte skills/scenecode et lis SKILL.md.`,
     skillsShDesc: "Ou installez en une commande via [skills.sh](https://skills.sh) :",
     step2Title: "### 2. Décrivez votre film simplement",
     promptYoutubeLabel: "Vidéo explicative YouTube 3D & animation :",
-    createPrompt: `Avec explainer-video, crée un film 16:9 de 25 secondes dans le style wealth-scale-skyscraper comparant 1 M$ et 1 Md$ en hauteur physique, avec voix off, sous-titres et export MP4 1080p.`,
+    createPrompt: `Avec SceneCode, crée un film 16:9 de 25 secondes dans le style wealth-scale-skyscraper comparant 1 M$ et 1 Md$ en hauteur physique, avec voix off, sous-titres et export MP4 1080p.`,
     promptLaunchLabel: "Film de lancement produit / projet 3D :",
-    launchCreatePrompt: `Avec explainer-video, analyse les points forts de mon projet et réalise un film de lancement 3D de 20 secondes en 16:9 dans le style saas-spatial-tour ou macbook-3d-showcase, exporté en MP4 1080p.`,
+    launchCreatePrompt: `Avec SceneCode, analyse les points forts de mon projet et réalise un film de lancement 3D de 20 secondes en 16:9 dans le style saas-spatial-tour ou macbook-3d-showcase, exporté en MP4 1080p.`,
     catalogHeading: "## Catalogue Complet — 132 Styles en 8 Collections",
     catalogIntro: "Chaque modèle s'adapte nativement au **`16:9`** et au **`9:16`** — cliquez sur une collection pour déplier les aperçus :",
     faqHeading: "## FAQ",
@@ -667,13 +674,13 @@ const EXTRA_README_LOCALES = {
     quickHeading: "## Início Rápido",
     step1Title: "### 1. Instalar pelo agente de IA",
     step1Desc: "Envie esta mensagem ao seu agente:",
-    installPrompt: `Instale https://github.com/doorlessai/explainer-video : clone o repositório, rode npm install, conecte skills/explainer-video e leia SKILL.md.`,
+    installPrompt: `Instale https://github.com/faizannn1m-bot/scenecode : clone o repositório, rode npm install, conecte skills/scenecode e leia SKILL.md.`,
     skillsShDesc: "Ou instale em um comando via [skills.sh](https://skills.sh):",
     step2Title: "### 2. Descreva o vídeo em linguagem natural",
     promptYoutubeLabel: "Vídeo explicativo 3D e animação estilo YouTube:",
-    createPrompt: `Usando explainer-video, crie um vídeo 16:9 de 25 segundos no estilo wealth-scale-skyscraper comparando US$ 1 milhão e US$ 1 bilhão em altura física, com narração, legendas e saída MP4 1080p.`,
+    createPrompt: `Usando SceneCode, crie um vídeo 16:9 de 25 segundos no estilo wealth-scale-skyscraper comparando US$ 1 milhão e US$ 1 bilhão em altura física, com narração, legendas e saída MP4 1080p.`,
     promptLaunchLabel: "Vídeo 3D de lançamento de produto / projeto:",
-    launchCreatePrompt: `Usando explainer-video, leia os destaques do meu projeto e dirija um vídeo 3D de lançamento de 20 segundos em 16:9 no estilo saas-spatial-tour ou macbook-3d-showcase, exportando em MP4 1080p.`,
+    launchCreatePrompt: `Usando SceneCode, leia os destaques do meu projeto e dirija um vídeo 3D de lançamento de 20 segundos em 16:9 no estilo saas-spatial-tour ou macbook-3d-showcase, exportando em MP4 1080p.`,
     catalogHeading: "## Catálogo Completo — 132 Estilos em 8 Coleções",
     catalogIntro: "Todos os modelos se adaptam nativamente a **`16:9`** e **`9:16`** — clique em uma coleção para expandir as prévias:",
     faqHeading: "## Perguntas Frequentes (FAQ)",
@@ -700,13 +707,13 @@ const EXTRA_README_LOCALES = {
     quickHeading: "## Hızlı Başlangıç",
     step1Title: "### 1. Kodlama ajanınızla kurun",
     step1Desc: "Bu mesajı ajanınıza gönderin:",
-    installPrompt: `https://github.com/doorlessai/explainer-video deposunu klonla, npm install çalıştır, skills/explainer-video bağla ve SKILL.md dosyasını oku.`,
+    installPrompt: `https://github.com/faizannn1m-bot/scenecode deposunu klonla, npm install çalıştır, skills/scenecode bağla ve SKILL.md dosyasını oku.`,
     skillsShDesc: "Veya [skills.sh](https://skills.sh) ile tek komutla kurun:",
     step2Title: "### 2. İstediğiniz videoyu tarif edin",
     promptYoutubeLabel: "YouTube 3D ve Animasyon Açıklayıcı Video:",
-    createPrompt: `explainer-video ile wealth-scale-skyscraper stilinde 1 milyon dolar ile 1 milyar doları fiziksel yükseklikle karşılaştıran 25 saniyelik 16:9 seslendirmeli ve altyazılı 1080p MP4 video oluştur.`,
+    createPrompt: `SceneCode ile wealth-scale-skyscraper stilinde 1 milyon dolar ile 1 milyar doları fiziksel yükseklikle karşılaştıran 25 saniyelik 16:9 seslendirmeli ve altyazılı 1080p MP4 video oluştur.`,
     promptLaunchLabel: "Geliştirici Ürünü / Açık Kaynak 3D Lansman:",
-    launchCreatePrompt: `explainer-video ile projemin öne çıkan özelliklerini inceleyip saas-spatial-tour veya macbook-3d-showcase stilinde 20 saniyelik 16:9 3D ürün lansman videosunu 1080p MP4 olarak üret.`,
+    launchCreatePrompt: `SceneCode ile projemin öne çıkan özelliklerini inceleyip saas-spatial-tour veya macbook-3d-showcase stilinde 20 saniyelik 16:9 3D ürün lansman videosunu 1080p MP4 olarak üret.`,
     catalogHeading: "## Tam Katalog — 8 Koleksiyonda 132 Stil",
     catalogIntro: "Tüm şablonlar **`16:9`** ve **`9:16`** formatlarını doğal destekler — önizlemeleri açmak için bir koleksiyona tıklayın:",
     faqHeading: "## Sıkça Sorulan Sorular (SSS)",
@@ -733,13 +740,13 @@ const EXTRA_README_LOCALES = {
     quickHeading: "## Panduan Cepat",
     step1Title: "### 1. Instal melalui agen AI Anda",
     step1Desc: "Kirim pesan ini ke agen Anda:",
-    installPrompt: `Instal https://github.com/doorlessai/explainer-video — clone repo, jalankan npm install, hubungkan skills/explainer-video, lalu baca SKILL.md.`,
+    installPrompt: `Instal https://github.com/faizannn1m-bot/scenecode — clone repo, jalankan npm install, hubungkan skills/scenecode, lalu baca SKILL.md.`,
     skillsShDesc: "Atau instal dalam satu perintah melalui [skills.sh](https://skills.sh):",
     step2Title: "### 2. Jelaskan video yang Anda inginkan",
     promptYoutubeLabel: "Video Explainer 3D & Animasi YouTube:",
-    createPrompt: `Gunakan explainer-video untuk membuat video 16:9 berdurasi 25 detik dengan gaya wealth-scale-skyscraper yang membandingkan tinggi fisik $1 juta vs $1 miliar lengkap dengan narasi, takarir, dan output MP4 1080p.`,
+    createPrompt: `Gunakan SceneCode untuk membuat video 16:9 berdurasi 25 detik dengan gaya wealth-scale-skyscraper yang membandingkan tinggi fisik $1 juta vs $1 miliar lengkap dengan narasi, takarir, dan output MP4 1080p.`,
     promptLaunchLabel: "Video Peluncuran Produk / Proyek 3D:",
-    launchCreatePrompt: `Gunakan explainer-video untuk membaca keunggulan utama proyek saya dan buat video peluncuran produk 3D 16:9 berdurasi 20 detik dengan gaya saas-spatial-tour atau macbook-3d-showcase dalam MP4 1080p.`,
+    launchCreatePrompt: `Gunakan SceneCode untuk membaca keunggulan utama proyek saya dan buat video peluncuran produk 3D 16:9 berdurasi 20 detik dengan gaya saas-spatial-tour atau macbook-3d-showcase dalam MP4 1080p.`,
     catalogHeading: "## Katalog Lengkap — 132 Gaya dalam 8 Koleksi",
     catalogIntro: "Setiap templat mendukung **`16:9`** dan **`9:16`** secara bawaan — klik koleksi di bawah untuk membuka pratinjau:",
     faqHeading: "## Pertanyaan Umum (FAQ)",
@@ -766,13 +773,13 @@ const EXTRA_README_LOCALES = {
     quickHeading: "## Inicio Rápido",
     step1Title: "### 1. Instalar con tu agente de código",
     step1Desc: "Envía este mensaje a tu agente:",
-    installPrompt: `Instala https://github.com/doorlessai/explainer-video : clona el repositorio, ejecuta npm install, conecta skills/explainer-video y lee SKILL.md.`,
+    installPrompt: `Instala https://github.com/faizannn1m-bot/scenecode : clona el repositorio, ejecuta npm install, conecta skills/scenecode y lee SKILL.md.`,
     skillsShDesc: "O instala en un solo comando con [skills.sh](https://skills.sh):",
     step2Title: "### 2. Describe tu video en lenguaje natural",
     promptYoutubeLabel: "Video explicativo 3D y animación estilo YouTube:",
-    createPrompt: `Usando explainer-video, crea un video 16:9 de 25 segundos en el estilo wealth-scale-skyscraper comparando $1M vs $1B en altura física, con narración, subtítulos y salida MP4 1080p.`,
+    createPrompt: `Usando SceneCode, crea un video 16:9 de 25 segundos en el estilo wealth-scale-skyscraper comparando $1M vs $1B en altura física, con narración, subtítulos y salida MP4 1080p.`,
     promptLaunchLabel: "Lanzamiento 3D de producto o proyecto:",
-    launchCreatePrompt: `Usando explainer-video, lee los puntos clave de mi proyecto y dirige un video 3D de lanzamiento de 20 segundos en 16:9 con el estilo saas-spatial-tour o macbook-3d-showcase en MP4 1080p.`,
+    launchCreatePrompt: `Usando SceneCode, lee los puntos clave de mi proyecto y dirige un video 3D de lanzamiento de 20 segundos en 16:9 con el estilo saas-spatial-tour o macbook-3d-showcase en MP4 1080p.`,
     catalogHeading: "## Catálogo Completo — 132 Estilos en 8 Colecciones",
     catalogIntro: "Cada plantilla se adapta de forma nativa a **`16:9`** y **`9:16`** — haz clic en cualquier colección para desplegar las vistas previas:",
     faqHeading: "## Preguntas Frecuentes (FAQ)",

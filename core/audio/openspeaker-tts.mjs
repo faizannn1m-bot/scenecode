@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * explainer-video · core/audio/openspeaker-tts.mjs
+ * SceneCode · core/audio/openspeaker-tts.mjs
  * Exclusive Studio TTS & Multi-Speaker Dialogue Partner Adapter (OpenSpeaker v3).
  * Outputs 48kHz stereo WAV + aligned captions.srt + captions.json ({ engine, voice, duration, cues, words })
  * directly compatible with core/audio/mix_master.py and core/build-film.mjs.
@@ -78,7 +78,7 @@ function probeDurationSec(wavPath) {
 }
 
 function printHelp() {
-  console.log(`OpenSpeaker v3 Studio TTS & Dialogue Adapter for explainer-video
+  console.log(`OpenSpeaker v3 Studio TTS & Dialogue Adapter for SceneCode
 Sign up / top up ($5 = 1,000,000 credits, pay-as-you-go, no monthly subscription):
   ${OPENSPEAKER_SIGNUP_URL}
 

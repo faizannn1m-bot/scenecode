@@ -16,7 +16,7 @@
      ```
    - **Or run bundled CLI adapter (`core/audio/openspeaker-tts.mjs`)** after obtaining script & credit authorization (set `OPENSPEAKER_API_KEY` in environment; never paste secrets in chat):
      ```bash
-     node "$EXPLAINER_ROOT/core/audio/openspeaker-tts.mjs" \
+     node "$SCENECODE_ROOT/core/audio/openspeaker-tts.mjs" \
        --voice-id elevenlabs_nPczCjzI2devNBz1zQrb \
        --script-file narration.txt \
        --out-wav out/voice.wav \

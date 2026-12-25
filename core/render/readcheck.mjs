@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * explainer-video · core/render/readcheck.mjs
+ * SceneCode · core/render/readcheck.mjs
  * Automated Visual QA Gate:
  * 1. Verifies text bounding boxes stay inside viewport bounds (no clipped edges) on BOTH 16:9 and 9:16.
  * 2. Detects accidental text-on-text overlap collisions.

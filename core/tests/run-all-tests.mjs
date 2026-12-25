@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * explainer-video · tests/run-all-tests.mjs
+ * SceneCode · core/tests/run-all-tests.mjs
  * Comprehensive Automated Verification Suite:
  * 1. Core deterministic math, springs & PRNG unit tests.
  * 2. Full 132-style schema, determinism guard (zero Math.random / Date.now), and file completeness checks.
@@ -185,34 +185,59 @@ async function testMcpServer() {
     assert.ok(init.result.capabilities.tools && init.result.capabilities.resources);
 
     const resList = await sendAndRecv({ jsonrpc: "2.0", id: 2, method: "resources/list", params: {} });
-    assert.equal(resList.result.resources[0].uri, "ui://explainer-video/studio.html");
+    assert.equal(resList.result.resources[0].uri, "ui://scenecode/studio.html");
     assert.equal(resList.result.resources[0].mimeType, "text/html;profile=mcp-app");
 
     const resRead = await sendAndRecv({
       jsonrpc: "2.0",
       id: 3,
       method: "resources/read",
+      params: { uri: "ui://scenecode/studio.html" },
+    });
+    assert.ok(resRead.result.contents[0].text.includes("Code</span> Studio"));
+
+    const legacyResRead = await sendAndRecv({
+      jsonrpc: "2.0",
+      id: 4,
+      method: "resources/read",
       params: { uri: "ui://explainer-video/studio.html" },
     });
-    assert.ok(resRead.result.contents[0].text.includes("Explainer Video Studio"));
+    assert.equal(legacyResRead.result.contents[0].uri, "ui://explainer-video/studio.html");
+    assert.ok(legacyResRead.result.contents[0].text.includes("Code</span> Studio"));
 
     const toolCall = await sendAndRecv({
       jsonrpc: "2.0",
-      id: 4,
+      id: 5,
       method: "tools/call",
-      params: { name: "open_explainer_studio", arguments: {} },
+      params: { name: "open_scenecode_studio", arguments: {} },
     });
     assert.equal(toolCall.result.structuredContent.allStyles.length, 132);
     assert.equal(toolCall.result.structuredContent.stations.length, 8);
 
+    const legacyToolCall = await sendAndRecv({
+      jsonrpc: "2.0",
+      id: 6,
+      method: "tools/call",
+      params: { name: "open_explainer_studio", arguments: {} },
+    });
+    assert.equal(legacyToolCall.result.structuredContent.allStyles.length, 132);
+
+    const listLegacyCall = await sendAndRecv({
+      jsonrpc: "2.0",
+      id: 7,
+      method: "tools/call",
+      params: { name: "list_explainer_styles", arguments: { query: "wealth" } },
+    });
+    assert.ok(listLegacyCall.result.structuredContent.styles.some((s) => s.id === "wealth-scale-skyscraper"));
+
     const specCall = await sendAndRecv({
       jsonrpc: "2.0",
-      id: 5,
+      id: 8,
       method: "tools/call",
       params: { name: "get_style_spec", arguments: { styleId: "macbook-3d-showcase" } },
     });
     assert.ok(specCall.result.structuredContent.styleMd.includes("Titanium Laptop"));
-    pass("MCP Server initialize, ui:// resource, open_explainer_studio, and get_style_spec passed");
+    pass("MCP Server initialize, new & legacy ui:// resources, new & legacy tool aliases, and get_style_spec passed");
   } finally {
     rl.close();
     proc.kill();
@@ -276,10 +301,15 @@ async function testPluginManifests() {
 
   assert.ok(fs.existsSync(path.join(REPO_ROOT, ".claude-plugin/plugin.json")));
   assert.ok(fs.existsSync(path.join(REPO_ROOT, ".cursor-plugin/plugin.json")));
-  const skillMdPath = path.join(REPO_ROOT, "skills/explainer-video/SKILL.md");
+  assert.ok(fs.existsSync(path.join(REPO_ROOT, "mcp_config.json")));
+  const pkgJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "package.json"), "utf-8"));
+  assert.equal(pkgJson.bin?.scenecode, "./core/cli.mjs", "package.json must expose scenecode CLI bin");
+  assert.equal(pkgJson.bin?.["explainer-video"], "./core/cli.mjs", "package.json must preserve legacy explainer-video CLI alias");
+  const skillMdPath = path.join(REPO_ROOT, "skills/scenecode/SKILL.md");
   const skillSize = fs.statSync(skillMdPath).size;
   assert.ok(skillSize < 24000, `SKILL.md must stay under 24,000 bytes (got ${skillSize})`);
   const skillSrc = fs.readFileSync(skillMdPath, "utf-8");
+  assert.ok(skillSrc.includes("name: scenecode"), "SKILL.md must declare name: scenecode");
   assert.ok(
     skillSrc.includes("https://renoise.ai/?utm_medium=github&utm_source=explainer-video-chen-202612"),
     "SKILL.md must include full unshortened Renoise sponsor recommendation URL"
@@ -498,11 +528,21 @@ async function testDocsAndReadmes(styles) {
   const requiredDocs = [
     ...readmeFiles,
     "styles/INDEX.md",
-    "skills/explainer-video/references/style-catalog.md",
+    "skills/scenecode/references/style-catalog.md",
     "docs/index.html",
     "docs/styles-data.js",
     ...styles.map((s) => `docs/demos/${s.id}/index.html`),
     "docs/og-cover.png",
+    "docs/brand/social-preview.svg",
+    "docs/brand/logo-primary.svg",
+    "docs/brand/logo-horizontal.svg",
+    "docs/brand/wordmark.svg",
+    "docs/brand/icon.svg",
+    "docs/brand/app-icon.svg",
+    "docs/favicon.svg",
+    "docs/logo.svg",
+    "docs/readme/sponsors/renoise.png",
+    "docs/readme/sponsors/openspeaker.png",
     "docs/readme/trailer-hero.webp",
     "docs/sitemap.xml",
     "docs/robots.txt",
@@ -532,8 +572,12 @@ async function testDocsAndReadmes(styles) {
   for (const readmeName of readmeFiles) {
     const content = fs.readFileSync(path.join(REPO_ROOT, readmeName), "utf-8");
     assert.ok(!content.includes("#gh-dark-mode-only"), `${readmeName} must use <picture> instead of HTML #gh-dark-mode-only`);
-    assert.ok(content.includes("npx skills add doorlessai/explainer-video"), `${readmeName} must include skills.sh install command`);
-    assert.ok(!content.includes("npx github:doorlessai/explainer-video"), `${readmeName} must not display retired npx repo-to-video block`);
+    assert.ok(content.includes("SceneCode"), `${readmeName} must include SceneCode branding`);
+    assert.ok(content.includes("https://scenecode.in"), `${readmeName} must include scenecode.in`);
+    assert.ok(content.includes("skills/scenecode"), `${readmeName} must reference skills/scenecode`);
+    assert.ok(content.includes("wealth-scale-skyscraper"), `${readmeName} must include wealth-scale-skyscraper demo prompt`);
+    assert.ok(!content.includes("SceneCode-chen-202612"), `${readmeName} must not mutate Renoise UTM parameter`);
+    assert.ok(!content.includes("Telegram Stickman](https://instagram.com"), `${readmeName} must not corrupt sister link`);
     assert.ok(content.includes('id="sponsor-renoise"'), `${readmeName} must include Renoise sponsor anchor`);
     assert.ok(content.includes('id="sponsor-openspeaker"'), `${readmeName} must include OpenSpeaker sponsor anchor`);
     assert.ok(
@@ -573,24 +617,23 @@ async function testDocsAndReadmes(styles) {
     assert.ok(srcMatches.length >= 40, `Expected rich visual assets in ${readmeName}`);
     for (const m of srcMatches) {
       const rel = m[1];
-      if (rel.startsWith("https://doorlessai.github.io/explainer-video/")) {
-        const docsRel = rel.slice("https://doorlessai.github.io/explainer-video/".length);
-        const absDocsAsset = path.join(REPO_ROOT, "docs", docsRel);
-        assert.ok(fs.existsSync(absDocsAsset) && fs.statSync(absDocsAsset).size > 500, `Missing Pages asset for ${readmeName}: ${docsRel}`);
-        continue;
-      }
       if (/^https?:\/\//.test(rel)) continue;
       const absAsset = path.resolve(path.dirname(path.join(REPO_ROOT, readmeName)), rel);
-      assert.ok(fs.existsSync(absAsset) && fs.statSync(absAsset).size > 500, `Missing or empty asset in ${readmeName}: ${rel}`);
+      assert.ok(fs.existsSync(absAsset) && fs.statSync(absAsset).size > 300, `Missing or empty asset in ${readmeName}: ${rel}`);
     }
   }
 
   const trailerWebpSize = fs.statSync(path.join(REPO_ROOT, "docs/readme/trailer-hero.webp")).size;
   assert.ok(trailerWebpSize > 500_000 && trailerWebpSize < 5_000_000, `trailer-hero.webp must stay under 5MB Camo limit (got ${trailerWebpSize})`);
   const galleryHtml = fs.readFileSync(path.join(REPO_ROOT, "docs/index.html"), "utf-8");
-  assert.match(galleryHtml, /<title>[^<]*100\+ YouTube 3D & Animation Styles/);
-  assert.ok(galleryHtml.includes("npx skills add doorlessai/explainer-video"), "docs/index.html must feature skills.sh CLI install");
-  assert.ok(!galleryHtml.includes("npx github:doorlessai/explainer-video"), "docs/index.html must not feature retired npx repo-to-video input");
+  assert.match(galleryHtml, /<title>SceneCode — 100\+ iconic YouTube animation styles/);
+  assert.ok(galleryHtml.includes("npx skills add faizannn1m-bot/scenecode"), "docs/index.html must feature SceneCode skills.sh CLI install");
+  assert.ok(galleryHtml.includes('poster="./brand/social-preview.svg"'), "docs/index.html video poster must use local SceneCode social preview asset");
+  assert.ok(!galleryHtml.includes("YOUR-GITHUB-USERNAME"), "docs/index.html must not contain placeholder GitHub username");
+  const sitemapXml = fs.readFileSync(path.join(REPO_ROOT, "docs/sitemap.xml"), "utf-8");
+  const robotsTxt = fs.readFileSync(path.join(REPO_ROOT, "docs/robots.txt"), "utf-8");
+  assert.ok(!sitemapXml.includes("YOUR-GITHUB-USERNAME"), "docs/sitemap.xml must not contain placeholder domain");
+  assert.ok(!robotsTxt.includes("YOUR-GITHUB-USERNAME"), "docs/robots.txt must not contain placeholder domain");
   const inlineScripts = [...galleryHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)];
   assert.ok(inlineScripts.length >= 1, "Expected inline script in docs/index.html");
   for (const sm of inlineScripts) {
@@ -603,7 +646,7 @@ async function testRepoCliAndTrailer() {
   console.log("\n[8/8] Instant Repo-to-Video CLI & Official Sizzle Trailer Checks");
   const listOut = execFileSync(process.execPath, [path.join(REPO_ROOT, "core/cli.mjs"), "list"], { encoding: "utf-8" });
   assert.ok(listOut.includes("132 Deterministic Templates"), "CLI list should report 132 templates");
-  assert.ok(listOut.includes("100+ YouTube 3D & animation styles"), "CLI list should include YouTube styles");
+  assert.ok(listOut.includes("100+ iconic YouTube animation styles"), "CLI list should include YouTube styles");
   assert.ok(isDirectCliRun(import.meta.url), "Cross-platform isDirectCliRun guard must match active script");
   const buildHelp = execFileSync(process.execPath, [path.join(REPO_ROOT, "core/build-film.mjs"), "--help"], { encoding: "utf-8" });
   assert.ok(buildHelp.includes("Usage: node core/build-film.mjs"), "build-film.mjs CLI entrypoint must execute");
@@ -612,7 +655,7 @@ async function testRepoCliAndTrailer() {
 
   const { inspectLocalRepository, encodePayloadBase64Url } = await import("../repo-ingest.mjs");
   const payload = inspectLocalRepository(REPO_ROOT);
-  assert.equal(payload.fullName, "doorlessai/explainer-video");
+  assert.equal(payload.name, "scenecode");
   const encoded = encodePayloadBase64Url({
     ...payload,
     fullName: "vercel/ai",

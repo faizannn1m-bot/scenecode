@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>04 · Three.js Commit City & Repo Launch — explainer-video</title>
+  <title>04 · Three.js Commit City & Repo Launch — SceneCode</title>
 </head>
 <body>
 <script type="module">
@@ -54,15 +54,15 @@
   stage.meta.bgm = "cyber_grid";
 
   const getRepo = bindRepoPayload(stage, {
-    owner: "studio",
-    name: "explainer-video",
-    fullName: "studio/explainer-video",
+    owner: "scenecode",
+    name: "scenecode",
+    fullName: "faizannn1m-bot/scenecode",
     stars: 30000,
     language: "Three.js",
     license: "MIT",
-    installCmd: "npx explainer render github-3d-skyline --aspect both",
-    cloneCmd: "git clone https://github.com/studio/explainer-video",
-    pills: ["★ 30,000 GitHub Stars", "v3.0 Release Ready", "$0 Cloud Render"],
+    installCmd: "npx scenecode render github-3d-skyline --aspect both",
+    cloneCmd: "git clone https://github.com/faizannn1m-bot/scenecode",
+    pills: ["★ 30,000 GitHub Stars", "v4.0 Release Ready", "Local Code Render"],
   });
 
   const three = createThreeStage(stage, {
@@ -503,8 +503,8 @@
         title: rp.isCustom ? `zsh — ${rp.fullName}` : "zsh — github-launch", dark: true, radius: 20, alpha: reveal, accent: "#10B981",
       });
 
-      const cmd1 = `$ ${rp.isCustom ? rp.cloneCmd : "git clone https://github.com/studio/explainer-video"}`;
-      const cmd2 = `$ ${rp.isCustom ? rp.installCmd : "npx explainer render github-3d-skyline --aspect both"}`;
+      const cmd1 = `$ ${rp.isCustom ? rp.cloneCmd : "git clone https://github.com/faizannn1m-bot/scenecode"}`;
+      const cmd2 = `$ ${rp.isCustom ? rp.installCmd : "npx scenecode render github-3d-skyline --aspect both"}`;
       stage.drawText(cmd1, chrome.contentX, chrome.contentY + 26, {
         size: isPortrait ? 21 : 24, weight: 700, family: "ui-monospace, Menlo, monospace",
         color: "#34D399", maxWidth: chrome.contentW, alpha: reveal,

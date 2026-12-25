@@ -1,5 +1,5 @@
 /**
- * explainer-video · core/render/browser.mjs
+ * SceneCode · core/render/browser.mjs
  * Cross-platform local Chrome/Chromium discovery & Playwright-Core launcher.
  */
 

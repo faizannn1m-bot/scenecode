@@ -1,5 +1,5 @@
 /**
- * explainer-video · core/runtime/primitives.js
+ * SceneCode · core/runtime/primitives.js
  * High-craft deterministic 2D/2.5D motion-graphics primitives:
  * Editorial paper, highlighters, data charts, vector cartography, UI chrome, isometric blocks & flow graphs.
  */

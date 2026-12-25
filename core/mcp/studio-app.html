@@ -3,17 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Explainer Video Studio</title>
+  <title>SceneCode Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-primary: var(--color-background-primary, #0b0f17);
-      --bg-secondary: var(--color-background-secondary, #131926);
-      --bg-tertiary: var(--color-background-tertiary, #1c2436);
-      --text-primary: var(--color-text-primary, #f8fafc);
-      --text-secondary: var(--color-text-secondary, #94a3b8);
-      --border-primary: var(--color-border-primary, rgba(148, 163, 184, 0.18));
-      --accent: #38bdf8;
-      --accent-strong: #0284c7;
+      --bg-primary: var(--color-background-primary, #0B0B0F);
+      --bg-secondary: var(--color-background-secondary, #111116);
+      --bg-tertiary: var(--color-background-tertiary, #15151C);
+      --text-primary: var(--color-text-primary, #F5F5F7);
+      --text-secondary: var(--color-text-secondary, #A1A1AA);
+      --border-primary: var(--color-border-primary, rgba(255, 255, 255, 0.10));
+      --accent: #8B5CF6;
+      --accent-strong: #8B5CF6;
+      --accent-hover: #A78BFA;
     }
     * { box-sizing: border-box; }
     body {
@@ -21,7 +25,7 @@
       padding: 16px;
       background: var(--bg-primary);
       color: var(--text-primary);
-      font-family: var(--font-sans, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+      font-family: var(--font-sans, "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
       font-size: 13px;
       line-height: 1.45;
     }
@@ -48,9 +52,9 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.32);
+      background: rgba(139, 92, 246, 0.16);
+      color: var(--accent-hover);
+      border: 1px solid rgba(139, 92, 246, 0.36);
     }
     .composer {
       background: var(--bg-secondary);
@@ -216,8 +220,8 @@
       position: fixed;
       bottom: 14px;
       right: 14px;
-      background: #10b981;
-      color: #052e16;
+      background: #00D6A0;
+      color: #0B0B0F;
       font-weight: 700;
       padding: 8px 14px;
       border-radius: 8px;
@@ -225,13 +229,24 @@
       display: none;
       z-index: 50;
     }
+    .wordmark-italic {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+    }
   </style>
 </head>
 <body>
   <div class="header">
     <div class="brand">
-      <span>🎬 Explainer Video Studio</span>
-      <span class="badge" id="count-badge">100+ YouTube 3D &amp; Animation Styles · $0 API</span>
+      <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#111116" stroke="#F5F5F7" stroke-opacity="0.2" stroke-width="2"/>
+        <path d="M16 15H28V20H21V44H28V49H16C14.343 49 13 47.657 13 46V18C13 16.343 14.343 15 16 15Z" fill="#F5F5F7"/>
+        <path d="M48 15H36V20H43V44H36V49H48C49.657 49 51 47.657 51 46V18C51 16.343 49.657 15 48 15Z" fill="#A1A1AA"/>
+        <path d="M26 22.5C26 21.1 27.5 20.2 28.7 21L41.8 29.2C42.9 29.9 42.9 31.5 41.8 32.2L28.7 40.4C27.5 41.2 26 40.3 26 38.9V22.5Z" fill="#FFFFFF"/>
+      </svg>
+      <span>Scene<span class="wordmark-italic">Code</span> Studio</span>
+      <span class="badge" id="count-badge">100+ YouTube Styles · Recreated in Code</span>
     </div>
     <div class="aspect-toggle">
       <button id="asp-16" class="active" type="button">16:9 YouTube</button>
@@ -294,7 +309,7 @@
 
     function buildPrompt(style) {
       const topic = document.getElementById("topic-input").value.trim() || style.demoTitleEn || "an engaging explainer topic";
-      return `Use the explainer-video skill in style "${style.id}" (${style.titleEn}) at ${state.aspect} aspect ratio to create a pure-code animated explainer video about: ${topic}. Include synchronized captions, procedural SFX/BGM at -14 LUFS, and pass dual-aspect readcheck.`;
+      return `Using SceneCode (skills/scenecode), create a ${state.aspect} video in the "${style.id}" (${style.titleEn}) style about: ${topic}. Include synchronized captions, procedural Foley/BGM at -14 LUFS, and pass dual-aspect readcheck.`;
     }
 
     function drawMiniPreview(canvas, style, t) {
@@ -404,7 +419,7 @@
           .includes(q);
       });
 
-      document.getElementById("count-badge").textContent = `${filtered.length} Styles · $0 API · MIT`;
+      document.getElementById("count-badge").textContent = `${filtered.length} Styles · Local Code · MIT`;
 
       const grid = document.getElementById("styles-grid");
       grid.innerHTML = "";
@@ -522,7 +537,7 @@
 
     (async () => {
       const initRes = await sendRpc("ui/initialize", {
-        appInfo: { name: "Explainer Video Studio", version: "1.0.0" },
+        appInfo: { name: "SceneCode Studio", version: "1.0.0" },
         appCapabilities: {},
         protocolVersion: "2025-06-18",
       });
@@ -533,7 +548,7 @@
         applyHostContext(initRes.hostContext);
         sendNotification("ui/notifications/initialized", {});
         if (!state.allStyles.length) {
-          const toolRes = await sendRpc("tools/call", { name: "open_explainer_studio", arguments: {} });
+          const toolRes = await sendRpc("tools/call", { name: "open_scenecode_studio", arguments: {} });
           if (toolRes && toolRes.structuredContent && toolRes.structuredContent.allStyles) {
             state.allStyles = toolRes.structuredContent.allStyles;
             state.stations = toolRes.structuredContent.stations || [];

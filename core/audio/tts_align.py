@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-explainer-video · core/audio/tts_align.py
+SceneCode · core/audio/tts_align.py
 Free Neural TTS & Word/Sentence Timestamp Alignment:
 1. Primary: edge-tts (zero API key, neural English & Chinese voices + exact boundary cues -> captions.json + .srt).
 2. Offline Fallback: macOS `say` + FFmpeg (guarantees local offline tests & previews always succeed).
@@ -120,7 +120,7 @@ def fallback_offline_tts(text: str, out_wav: str, lang: str) -> tuple:
     os.makedirs(os.path.dirname(os.path.abspath(out_wav)), exist_ok=True)
     clauses = [s.strip() for s in text.replace("。", ".").replace("！", "!").split(".") if s.strip()]
     if not clauses:
-        clauses = [text.strip() or "Explainer video"]
+        clauses = [text.strip() or "SceneCode"]
 
     if platform.system().lower() == "darwin" and shutil.which("say"):
         with tempfile.NamedTemporaryFile(suffix=".aiff", delete=False) as tf:

@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "explainer_video_studio": {
+    "scenecode_studio": {
       "command": "node",
       "args": ["${PLUGIN_ROOT}/core/mcp/server.mjs"]
     }

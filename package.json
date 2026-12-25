@@ -1,29 +1,37 @@
 {
-  "name": "explainer-video",
+  "name": "scenecode",
   "version": "4.0.0",
-  "description": "Replicate 100+ iconic YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO, Branch Education) and explore developer 3D launch styles in pure Three.js/Canvas code ($0 AI generation cost).",
+  "description": "100+ iconic YouTube animation styles. Recreated in code. SceneCode is a code-powered animation toolkit that helps creators and developers create professional 2D and 3D videos using deterministic animation templates and AI coding agents.",
   "type": "module",
   "bin": {
+    "scenecode": "./core/cli.mjs",
     "explainer-video": "./core/cli.mjs"
   },
   "license": "MIT",
   "author": {
-    "name": "Crazy Mei",
+    "name": "Crazy Mei (@CrazyKaomei) · Upstream explainer-video",
     "url": "https://github.com/kaomei"
   },
+  "contributors": [
+    {
+      "name": "SceneCode",
+      "url": "https://scenecode.in"
+    }
+  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/doorlessai/explainer-video.git"
+    "url": "https://github.com/faizannn1m-bot/scenecode.git"
   },
-  "homepage": "https://doorlessai.github.io/explainer-video/",
+  "homepage": "https://scenecode.in",
   "keywords": [
-    "explainer-video",
+    "scenecode",
     "motion-graphics",
     "google-antigravity",
     "antigravity-plugin",
     "agent-skills",
     "claude-code",
     "codex",
+    "cursor",
     "faceless-youtube",
     "youtube-animation",
     "3d-explainer",
@@ -45,7 +53,7 @@
     "build:cards": "node core/scripts/build-readme-assets.mjs",
     "mcp": "node core/mcp/server.mjs",
     "trailer": "node core/scripts/build-launch-trailer.mjs",
-    "test:thumbnails": "node --test skills/explainer-video/scripts/thumbnail.test.mjs",
+    "test:thumbnails": "node --test skills/scenecode/scripts/thumbnail.test.mjs",
     "test": "node --test core/tests/repo-ingest.test.mjs && node core/tests/run-all-tests.mjs"
   },
   "dependencies": {

@@ -1,5 +1,5 @@
 /**
- * explainer-video · core/runtime/stage.js
+ * SceneCode · core/runtime/stage.js
  * Dual-Aspect (16:9 Landscape & 9:16 Portrait) Deterministic Canvas Stage,
  * Anti-Slideshow Virtual Camera, Captions/Chapter HUD, and Automatic Readcheck Registry.
  */
@@ -29,7 +29,7 @@ export class ExplainerStage {
 
     this.meta = {
       id: options.id || "explainer-demo",
-      title: options.title || "Explainer Video",
+      title: options.title || "SceneCode",
       duration: options.duration || 15,
       fps: options.fps || 30,
       chapters: options.chapters || [],

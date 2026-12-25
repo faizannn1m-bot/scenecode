@@ -1,5 +1,5 @@
 /**
- * explainer-video · core/runtime/player.js
+ * SceneCode · core/runtime/player.js
  * Sleek interactive 60fps preview HUD (Play/Pause, Scrubber, 16:9 <-> 9:16 Live Switcher, Safe-Zone toggle).
  * Automatically excluded when ?capture=1 is passed by the headless video renderer.
  */

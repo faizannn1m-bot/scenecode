@@ -1,6 +1,6 @@
 /**
- * explainer-video · core/repo-ingest.mjs
- * Zero-config repository & URL metadata resolver for `npx explainer-video <repo-or-url>`:
+ * SceneCode · core/repo-ingest.mjs
+ * Zero-config repository & URL metadata resolver for `npx scenecode <repo-or-url>`:
  * - Accepts `owner/repo`, `https://github.com/owner/repo`, local directory (`.` or `/path`), or any HTTPS URL.
  * - Extracts repo name, tagline, star count, primary language, license, and smart install command.
  * - Encodes deterministic UTF-8 base64url `?payload=` query string for live 3D launch templates.
@@ -147,7 +147,7 @@ export async function fetchGitHubRepository(slugInfo) {
   try {
     const headers = {
       Accept: "application/vnd.github+json",
-      "User-Agent": "explainer-video-cli/3.0",
+      "User-Agent": "scenecode-cli/4.0",
     };
     if (process.env.GITHUB_TOKEN) {
       headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;

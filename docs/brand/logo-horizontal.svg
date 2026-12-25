@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 120" width="540" height="120" fill="none">
+  <defs>
+    <linearGradient id="lhSilver" x1="26" y1="26" x2="94" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E4E4E7"/>
+      <stop offset="100%" stop-color="#A1A1AA"/>
+    </linearGradient>
+  </defs>
+  <rect width="540" height="120" rx="20" fill="#0B0B0F"/>
+  <rect x="20" y="20" width="80" height="80" rx="20" fill="#111116" stroke="rgba(245,245,247,0.16)" stroke-width="2"/>
+  <path d="M38 36H53V42H44V78H53V84H38C35.791 84 34 82.209 34 80V40C34 37.791 35.791 36 38 36Z" fill="url(#lhSilver)"/>
+  <path d="M82 36H67V42H76V78H67V84H82C84.209 84 86 82.209 86 80V40C86 37.791 84.209 36 82 36Z" fill="url(#lhSilver)" opacity="0.72"/>
+  <path d="M52 46.5C52 44.8 53.9 43.8 55.3 44.7L71.2 54.7C72.5 55.5 72.5 57.5 71.2 58.3L55.3 68.3C53.9 69.2 52 68.2 52 66.5V46.5Z" fill="#FFFFFF"/>
+  <text x="122" y="75" fill="#F5F5F7" font-size="54" letter-spacing="-0.03em">
+    <tspan font-family="'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="700">Scene</tspan><tspan font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" fill="#E4E4E7" dx="2">Code</tspan>
+  </text>
+</svg>

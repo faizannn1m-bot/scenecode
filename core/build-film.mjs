@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * explainer-video · core/build-film.mjs
+ * SceneCode · core/build-film.mjs
  * One-Command End-to-End Film Pipeline:
  * 1. Runs dual-aspect (or target-aspect) Readcheck QA on the HTML scene.
  * 2. Extracts window.EXPLAINER_META (duration, narration, events, bgm).

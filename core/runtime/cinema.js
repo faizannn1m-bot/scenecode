@@ -1,5 +1,5 @@
 /**
- * explainer-video · core/runtime/cinema.js
+ * SceneCode · core/runtime/cinema.js
  * Studio-Grade Multi-Act Cinema & Broadcast Subtitle Engine:
  * - 10 refined, auto-hugging, balanced 1-or-2-line caption treatments (Apple TV+ / Criterion / Linear standard)
  * - Multi-act scene resolver & filmic transitions

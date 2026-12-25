@@ -1,4 +1,4 @@
-# Contributing to `explainer-video`
+# Contributing to `SceneCode`
 
 Contributions — new pure-code visual styles, reusable `primitives.js` components, procedural Foley sounds, or bug fixes — are warmly welcome under the **MIT License**!
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-explainer-video · core/audio/synth_audio.py
+SceneCode · core/audio/synth_audio.py
 100% Pure-Code Procedural Foley SFX & Ambient Musical Score Synthesizer (MIT).
 Zero sample packs or external API keys required — generates 48kHz stereo WAVs via NumPy & SciPy.
 """

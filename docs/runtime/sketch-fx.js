@@ -1,5 +1,5 @@
 /**
- * explainer-video · core/runtime/sketch-fx.js
+ * SceneCode · core/runtime/sketch-fx.js
  * Tactile Hand-Drawn, Craft, Printmaking & Documentary Prop Primitives:
  * - Dusty progressive Chalkboard strokes & chalk dust
  * - Chisel-tip Whiteboard marker sketches & expressive illustrated characters

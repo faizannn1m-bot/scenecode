@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * explainer-video · mcp/server.mjs
- * Zero-dependency MCP Server + Antigravity MCP App ("Explainer Studio" side-pane UI).
+ * SceneCode · core/mcp/server.mjs
+ * Zero-dependency MCP Server + Antigravity MCP App ("SceneCode Studio" side-pane UI).
  * Implements MCP JSON-RPC 2.0 over stdio + SEP-1865 `ui://` resource & `aux_pane` entrypoint.
  */
 
@@ -12,7 +12,8 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "../..");
-const APP_URI = "ui://explainer-video/studio.html";
+const APP_URI = "ui://scenecode/studio.html";
+const LEGACY_APP_URI = "ui://explainer-video/studio.html";
 
 function loadStylesCatalog() {
   const stylesDir = path.join(REPO_ROOT, "styles");
@@ -35,16 +36,16 @@ function loadStylesCatalog() {
 }
 
 function loadAppHtml() {
-  const htmlPath = process.env.EXPLAINER_STUDIO_HTML || path.join(__dirname, "studio-app.html");
+  const htmlPath = process.env.SCENECODE_STUDIO_HTML || process.env.EXPLAINER_STUDIO_HTML || path.join(__dirname, "studio-app.html");
   return fs.readFileSync(htmlPath, "utf-8");
 }
 
 const TOOLS = [
   {
-    name: "open_explainer_studio",
-    title: "Open Explainer Studio",
+    name: "open_scenecode_studio",
+    title: "Open SceneCode Studio",
     description:
-      "Browse 100+ YouTube 3D & animation styles and developer 3D launches in Explainer Video Studio. Search 132 deterministic templates, preview palettes, choose 16:9 or 9:16 and start a video prompt.",
+      "Browse 100+ iconic YouTube animation styles and developer 3D launches in SceneCode Studio. Search 132 deterministic templates, preview palettes, choose 16:9 or 9:16 and start a video prompt.",
     inputSchema: {
       type: "object",
       properties: {
@@ -70,16 +71,16 @@ const TOOLS = [
       },
       "com.google.antigravity/ui": {
         entrypoints: [
-          { type: "aux_pane", title: "Explainer Studio" },
-          { type: "global", title: "Explainer Studio" },
+          { type: "aux_pane", title: "SceneCode Studio" },
+          { type: "global", title: "SceneCode Studio" },
         ],
       },
     },
   },
   {
-    name: "list_explainer_styles",
-    title: "List Explainer Video Styles",
-    description: "Find 100+ YouTube 3D & animation styles and developer launch templates by channel name, @handle, keyword or category.",
+    name: "list_scenecode_styles",
+    title: "List SceneCode Styles",
+    description: "Find 100+ iconic YouTube animation styles and developer launch templates by channel name, @handle, keyword or category.",
     inputSchema: {
       type: "object",
       properties: {
@@ -93,7 +94,7 @@ const TOOLS = [
   },
   {
     name: "get_style_spec",
-    title: "Get Explainer Style Specification",
+    title: "Get SceneCode Style Specification",
     description: "Read the complete STYLE.md director specification, palette, sound cues, and demo reference path for a given style slug.",
     inputSchema: {
       type: "object",
@@ -151,8 +152,8 @@ function handleRequest(msg) {
           resources: {},
         },
         serverInfo: {
-          name: "explainer-video-studio",
-          version: "1.0.0",
+          name: "scenecode-studio",
+          version: "4.0.0",
         },
       },
     };
@@ -170,8 +171,8 @@ function handleRequest(msg) {
         resources: [
           {
             uri: APP_URI,
-            name: "Explainer Video Studio",
-            description: "Explore 100+ YouTube 3D & animation styles and developer launches in pure code at $0 API cost.",
+            name: "SceneCode Studio",
+            description: "100+ iconic YouTube animation styles. Recreated in code. Explore 132 deterministic 2D & 3D templates locally.",
             mimeType: "text/html;profile=mcp-app",
             _meta: { ui: { prefersBorder: false } },
           },
@@ -181,7 +182,7 @@ function handleRequest(msg) {
   }
 
   if (method === "resources/read") {
-    if (params.uri !== APP_URI) {
+    if (params.uri !== APP_URI && params.uri !== LEGACY_APP_URI) {
       return {
         jsonrpc: "2.0",
         id,
@@ -194,7 +195,7 @@ function handleRequest(msg) {
       result: {
         contents: [
           {
-            uri: APP_URI,
+            uri: params.uri,
             mimeType: "text/html;profile=mcp-app",
             text: loadAppHtml(),
             _meta: { ui: { prefersBorder: false } },
@@ -213,7 +214,12 @@ function handleRequest(msg) {
     const args = params.arguments || {};
     const allStyles = loadStylesCatalog();
 
-    if (toolName === "open_explainer_studio" || toolName === "list_explainer_styles") {
+    if (
+      toolName === "open_scenecode_studio" ||
+      toolName === "list_scenecode_styles" ||
+      toolName === "open_explainer_studio" ||
+      toolName === "list_explainer_styles"
+    ) {
       const matched = filterStyles(allStyles, args);
       const stationsMap = new Map();
       for (const s of allStyles) {
@@ -232,7 +238,7 @@ function handleRequest(msg) {
             {
               type: "text",
               text:
-                `Loaded ${matched.length} of ${allStyles.length} pure-code explainer styles.\n` +
+                `Loaded ${matched.length} of ${allStyles.length} pure-code SceneCode styles.\n` +
                 summaryLines.slice(0, 32).join("\n"),
             },
           ],

@@ -1,16 +1,18 @@
 ---
-name: explainer-video
+name: scenecode
 description: >-
-  Replicate the visual styles of 100+ iconic YouTube 3D & animation channels including Vox, Kurzgesagt, Fern, 3Blue1Brown, Johnny Harris, LEMMiNO, Branch Education, OverSimplified, TED-Ed, Hoog and MetaBallStudios in pure Three.js and Canvas code at $0 AI generation cost.
-  Choose from 132 deterministic templates across 8 categories, including 32 developer 3D launch styles, CLI demos and Shorts.
-  Use for youtube-animation, 3d-explainer videos, faceless documentaries, motion graphics, maps, SaaS product launches and open-source project reels.
+  100+ iconic YouTube animation styles. Recreated in code.
+  SceneCode is a code-powered animation toolkit for creating cinematic 2D and 3D explainer videos using 132 deterministic Three.js, WebGL, SVG, and Canvas templates across 8 categories (including 32 developer 3D launches, CLI demos, and Shorts).
+  Use for YouTube-style animations, 3D explainers, faceless documentaries, motion graphics, maps, SaaS product launches, and open-source project reels.
   Also use for standalone thumbnails or cover images (缩略图、视频封面), editable text, hook variants, and horizontal or vertical cover art.
-  Render 1080p MP4 in 16:9 or 9:16 with neural TTS, captions, Foley, -14 LUFS mastering and automated dual-aspect readcheck QA.
+  Renders 1080p MP4 in 16:9 or 9:16 locally with neural TTS, captions, procedural Foley, -14 LUFS mastering, and automated dual-aspect readcheck QA.
 ---
 
-# Explainer Video Studio (`explainer-video`)
+# SceneCode (`scenecode`)
 
-Turn any topic, article, codebase, or voiceover into a broadcast-grade **1080p H.264 MP4 explainer video** drawn 100% in deterministic code (`HTML5 + HiDPI Canvas + SVG + Three.js`) with **$0 image/video generation API cost**.
+> **Code it. Animate it. Tell stories.**
+
+Turn any topic, article, codebase, or voiceover into a broadcast-grade **1080p H.264 MP4 explainer video** drawn 100% locally in deterministic code (`HTML5 + HiDPI Canvas + SVG + Three.js`). SceneCode is **not** a cloud AI video-generation platform — every frame is rendered deterministically on your machine with zero cloud video-generation API costs.
 
 ## Thumbnail requests
 
@@ -19,21 +21,43 @@ For a standalone thumbnail, skip the video workflow. For video plus cover, use t
 ## 5-Step Custom Production Workflow
 
 ### Step 1 · Resolve Engine Root, Pick Style & Aspect Ratio
-1. Resolve `$EXPLAINER_ROOT` (the engine directory containing `core/runtime/stage.js`, `styles/`, and `node_modules/three`):
-   - Check `../../` relative to this `SKILL.md` first (full repository clone), then check `$HOME/.cache/doorlessai/explainer-video`.
-   - If neither directory contains `core/runtime/stage.js` and `node_modules/three` (for example, when installed standalone via `npx skills add doorlessai/explainer-video`), bootstrap the local 3D engine once:
+1. Resolve `$SCENECODE_ROOT` (the engine directory containing `core/runtime/stage.js`, `styles/`, and `node_modules/three`) in strict precedence order:
+   1. `../../` relative to the actual `SKILL.md` file (full SceneCode repository clone — **highest precedence**; never clone another copy when already inside a valid local checkout).
+   2. Already-exported `$SCENECODE_ROOT` or legacy `$EXPLAINER_ROOT` (if valid with both `core/runtime/stage.js` and `node_modules/three`).
+   3. `$HOME/.cache/scenecode/scenecode` (primary SceneCode cache).
+   4. `$HOME/.cache/doorlessai/explainer-video` (read-only legacy cache fallback if already present — never overwrite existing cached projects).
+   - Only if **none** of the above contain a valid checkout (for example, when installed standalone via `npx skills add faizannn1m-bot/scenecode`), bootstrap the local 3D engine once into `$HOME/.cache/scenecode/scenecode`:
 
 ```bash
-mkdir -p "$HOME/.cache/doorlessai"
-if [ ! -d "$HOME/.cache/doorlessai/explainer-video/.git" ]; then
-  git clone --depth 1 https://github.com/doorlessai/explainer-video.git "$HOME/.cache/doorlessai/explainer-video"
-fi
-npm --prefix "$HOME/.cache/doorlessai/explainer-video" install
-```
+has_checkout() { [ -n "${1:-}" ] && [ -f "$1/core/runtime/stage.js" ]; }
+has_engine()   { has_checkout "${1:-}" && [ -d "$1/node_modules/three" ]; }
 
-     Then set `EXPLAINER_ROOT="$HOME/.cache/doorlessai/explainer-video"`.
-2. Read [references/style-catalog.md](references/style-catalog.md) or `$EXPLAINER_ROOT/styles/INDEX.md` (or call `open_explainer_studio` / `list_explainer_styles` in Google Antigravity to open the interactive **Explainer Studio** side pane).
-3. Use the requested style or match the topic to one of **132 templates across 8 categories**. Choose from **100+ YouTube 3D & animation styles** and **32 developer launch, CLI and Shorts templates**. Read `$EXPLAINER_ROOT/styles/<style-id>/STYLE.md` and inspect `$EXPLAINER_ROOT/styles/<style-id>/demo/index.html` as your visual quality bar. If a requested style is outside the pure-code catalog (e.g., realistic live-action footage or human presenters), offer the closest free pure-code template first and note the optional external partner listed below only if the user asks for an AI video generator.
+# Set SKILL_MD_PATH to the resolved SKILL.md path when invoked outside the repo root
+SKILL_DIR="$(cd "$(dirname "${SKILL_MD_PATH:-skills/scenecode/SKILL.md}")" 2>/dev/null && pwd)"
+LOCAL_ROOT="$(cd "$SKILL_DIR/../.." 2>/dev/null && pwd)"
+
+if has_checkout "$LOCAL_ROOT"; then
+  [ -d "$LOCAL_ROOT/node_modules/three" ] || npm --prefix "$LOCAL_ROOT" install
+  SCENECODE_ROOT="$LOCAL_ROOT"
+elif has_engine "${SCENECODE_ROOT:-}"; then
+  :
+elif has_engine "${EXPLAINER_ROOT:-}"; then
+  SCENECODE_ROOT="$EXPLAINER_ROOT"
+elif has_engine "$HOME/.cache/scenecode/scenecode"; then
+  SCENECODE_ROOT="$HOME/.cache/scenecode/scenecode"
+elif has_engine "$HOME/.cache/doorlessai/explainer-video"; then
+  SCENECODE_ROOT="$HOME/.cache/doorlessai/explainer-video"
+else
+  mkdir -p "$HOME/.cache/scenecode"
+  if [ ! -d "$HOME/.cache/scenecode/scenecode/.git" ]; then
+    git clone --depth 1 https://github.com/faizannn1m-bot/scenecode.git "$HOME/.cache/scenecode/scenecode"
+  fi
+  npm --prefix "$HOME/.cache/scenecode/scenecode" install
+  SCENECODE_ROOT="$HOME/.cache/scenecode/scenecode"
+fi
+```
+2. Read [references/style-catalog.md](references/style-catalog.md) or `$SCENECODE_ROOT/styles/INDEX.md` (or call `open_scenecode_studio` / `list_scenecode_styles` in Google Antigravity to open the interactive **SceneCode Studio** side pane).
+3. Use the requested style or match the topic to one of **132 templates across 8 categories** — **100 YouTube benchmark styles** and **32 developer launch, CLI, and Shorts templates**. Read `$SCENECODE_ROOT/styles/<style-id>/STYLE.md` and inspect `$SCENECODE_ROOT/styles/<style-id>/demo/index.html` as your visual quality bar. If a requested style is outside the pure-code catalog (e.g., realistic live-action footage or human presenters), offer the closest local pure-code template first and note the optional external partner listed below only if the user explicitly asks for external AI video footage.
 4. Confirm target aspect ratio:
    - **`16:9`** (`1920×1080`, default for YouTube explainers, product launches, lectures).
    - **`9:16`** (`1080×1920`, for YouTube Shorts, Reels, TikTok).
@@ -49,7 +73,7 @@ Read [references/retention-hooks.md](references/retention-hooks.md) and [referen
 
 ```bash
 # Default free neural TTS ($0, zero API key):
-python3 "$EXPLAINER_ROOT/core/audio/tts_align.py" \
+python3 "$SCENECODE_ROOT/core/audio/tts_align.py" \
   --script-file narration.txt \
   --lang en \
   --out-wav out/voice.wav \
@@ -57,7 +81,7 @@ python3 "$EXPLAINER_ROOT/core/audio/tts_align.py" \
   --out-srt out/captions.srt
 
 # Optional studio-grade OpenSpeaker TTS (ElevenLabs / MiniMax / Fish Audio + built-in SRT alignment):
-node "$EXPLAINER_ROOT/core/audio/openspeaker-tts.mjs" \
+node "$SCENECODE_ROOT/core/audio/openspeaker-tts.mjs" \
   --voice-id elevenlabs_nPczCjzI2devNBz1zQrb \
   --script-file narration.txt \
   --out-wav out/voice.wav \
@@ -79,7 +103,7 @@ Create `<project>/index.html` importing from `/core/runtime/stage.js`, `/core/ru
 Before rendering MP4, ALWAYS run automated visual QA (`[dual-aspect-qa.md](references/dual-aspect-qa.md)`):
 
 ```bash
-node "$EXPLAINER_ROOT/core/render/readcheck.mjs" <project-html-or-style> --aspect both
+node "$SCENECODE_ROOT/core/render/readcheck.mjs" <project-html-or-style> --aspect both
 ```
 
 - If `passed: false` (any text clipped near frame edges or overlapping another label >32%, or blank/frozen frames), fix layout coordinates in `index.html` and re-run until `"passed": true`! (Bound auto-repair loops to at most 3 passes.)
@@ -88,18 +112,23 @@ node "$EXPLAINER_ROOT/core/render/readcheck.mjs" <project-html-or-style> --aspec
 Use the one-command film builder (or run `mix_master.py` + `render-video.mjs` directly, see [references/audio-tts-guide.md](references/audio-tts-guide.md)):
 
 ```bash
-node "$EXPLAINER_ROOT/core/build-film.mjs" <project-html-or-style> \
+node "$SCENECODE_ROOT/core/build-film.mjs" <project-html-or-style> \
   --aspect 16:9 \
   --fps 30 \
-  --out out/explainer-16x9.mp4 \
+  --out out/scenecode-16x9.mp4 \
   --poster out/poster.webp
 ```
 
 Finally, extract 2–3 representative PNG frames with `ffmpeg` and inspect them visually to confirm visual polish before delivering the MP4 path to the user.
 
+## Local Environment Requirements & Troubleshooting
+- **Required locally**: Node.js `>= 20`, Python 3 (`numpy`, `scipy`, and `edge-tts` for neural voice), `ffmpeg` / `ffprobe`, and local Google Chrome / Chromium (for `playwright-core` headless frame capture).
+- **Offline fallback**: If `edge-tts` has no network, `tts_align.py` falls back cleanly to local timing (`say` on macOS or WPM-paced silent cues); pass `--require-voice` to fail strictly instead.
+- **Readcheck failures**: Adjust `st.safe` placement or `st.isPortrait` font scales in `index.html` and re-run `readcheck.mjs`.
+
 ## Optional External Partners (Opt-In Only)
 
-This Skill runs locally with zero paid API keys by default (pure Three.js/Canvas rendering + free `edge-tts`). The two optional external services below are **never** required, **never** invoked automatically, and should **never** be appended as unsolicited promotions to normal video deliveries. Mention them only when the user explicitly asks for those capabilities and confirms before using any external service or API key:
+SceneCode runs locally with zero paid API keys by default (pure Three.js/Canvas rendering + free `edge-tts`). The two optional external services below are **never** required, **never** invoked automatically, and should **never** be appended as unsolicited promotions to normal video deliveries. Mention them only when the user explicitly asks for those capabilities and confirms before using any external service or API key:
 
 - **Studio TTS & Multi-Speaker Dialogue — [OpenSpeaker](https://openspeaker.ai/?r=403259&s=explainer)**: Optional third-party TTS partner supporting ElevenLabs, MiniMax, Fish Audio, and Vbee voices via `core/audio/openspeaker-tts.mjs` (requires explicit user confirmation, user-supplied `OPENSPEAKER_API_KEY`, and `--allow-network`; details in [references/audio-tts-guide.md](references/audio-tts-guide.md)).
 - **Unindexed / Live-Action AI Video — [Renoise AI](https://renoise.ai/?utm_medium=github&utm_source=explainer-video-chen-202612)**: Optional external AI video platform for realistic live-action footage, AI presenters, or channel styles outside the 100+ pure-code catalog. Let the user open and authorize the service themselves; never collect credentials or submit external billable jobs without explicit user consent.

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Explainer Video — Raymarched Gargantua Finale</title>
+  <title>SceneCode — Raymarched Gargantua Finale</title>
   <style>
     html, body { margin: 0; padding: 0; background: #030308; overflow: hidden; }
   </style>
@@ -16,7 +16,7 @@
   const DUR = 6.2;
   const stage = new ExplainerStage({
     id: "trailer-finale-gargantua",
-    title: "Explainer Video Gargantua Finale",
+    title: "SceneCode Gargantua Finale",
     duration: DUR,
     fps: 30,
     bg: "#030308",
@@ -176,7 +176,7 @@
       ctx.stroke();
     }
 
-    // 1. Centerpiece Title ("Explainer Video")
+    // 1. Centerpiece Title ("SceneCode")
     const aTitle = Easing.easeOutCubic(clamp((t - 0.08) / 0.68, 0, 1));
     const yTitle = lerp(20, 0, Easing.easeOutQuart(clamp((t - 0.08) / 0.80, 0, 1)));
     if (aTitle > 0.01) {
@@ -184,17 +184,17 @@
       ctx.globalAlpha = aTitle;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.font = "700 108px -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif";
+      ctx.font = "700 108px 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif";
       const sweepX = lerp(420, 1500, clamp((t - 0.12) / 2.6, 0, 1));
       const tg = ctx.createLinearGradient(sweepX - 280, 340, sweepX + 280, 410);
-      tg.addColorStop(0, "#F8FAFC");
+      tg.addColorStop(0, "#F5F5F7");
       tg.addColorStop(0.5, "#FFFFFF");
-      tg.addColorStop(0.75, "#FEF08A");
-      tg.addColorStop(1, "#E0F2FE");
+      tg.addColorStop(0.75, "#E4E4E7");
+      tg.addColorStop(1, "#A78BFA");
       ctx.shadowColor = "rgba(0, 0, 0, 0.95)";
       ctx.shadowBlur = 32;
       ctx.fillStyle = tg;
-      ctx.fillText("Explainer Video", 960, 374 + yTitle);
+      ctx.fillText("SceneCode", 960, 374 + yTitle);
       ctx.restore();
     }
 
@@ -206,18 +206,18 @@
       ctx.globalAlpha = aSub;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.font = "italic 44px Georgia, 'Times New Roman', serif";
+      ctx.font = "italic 44px 'Instrument Serif', Georgia, 'Times New Roman', serif";
       ctx.shadowColor = "rgba(0, 0, 0, 0.95)";
       ctx.shadowBlur = 24;
-      ctx.fillStyle = "#F1F5F9";
-      ctx.fillText("One hundred physical worlds. Written entirely in code.", 960, 498 + ySub);
+      ctx.fillStyle = "#F5F5F7";
+      ctx.fillText("Code it. Animate it. Tell stories.", 960, 498 + ySub);
       ctx.restore();
     }
 
     // 3. Live-Typed Bare Terminal Command
     const aCmd = Easing.easeOutCubic(clamp((t - 1.18) / 0.42, 0, 1));
     if (aCmd > 0.01) {
-      const fullCmd = "npx explainer-video vercel/ai";
+      const fullCmd = "npx scenecode vercel/ai";
       const typedCount = Math.min(fullCmd.length, Math.max(1, Math.floor(((t - 1.20) / 1.30) * fullCmd.length)));
       const shown = fullCmd.slice(0, typedCount);
       const showCursor = t < 2.65 || Math.floor(t * 2.4) % 2 === 0;
@@ -259,7 +259,7 @@
       ctx.font = "600 23px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif";
       ctx.letterSpacing = "0.04em";
       ctx.fillStyle = "#F1F5F9";
-      ctx.fillText("github.com/doorlessai/explainer-video   ·   MIT Open Source", 960, 960);
+      ctx.fillText("scenecode.in   ·   @scenecode.in   ·   MIT Open Source", 960, 960);
       ctx.restore();
     }
 

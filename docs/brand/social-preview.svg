@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <defs>
+    <radialGradient id="spGlow" cx="50%" cy="10%" r="75%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#111116" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0B0B0F" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="spGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(245,245,247,0.045)" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="spMetal" x1="88" y1="84" x2="180" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#E4E4E7"/>
+      <stop offset="100%" stop-color="#A1A1AA"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0B0B0F"/>
+  <rect width="1200" height="630" fill="url(#spGrid)"/>
+  <rect width="1200" height="630" fill="url(#spGlow)"/>
+  <rect x="32" y="32" width="1136" height="566" rx="28" fill="none" stroke="rgba(245,245,247,0.10)" stroke-width="2"/>
+
+  <!-- Top badge -->
+  <rect x="88" y="82" width="380" height="38" rx="19" fill="#111116" stroke="rgba(139,92,246,0.45)" stroke-width="1.5"/>
+  <circle cx="110" cy="101" r="5" fill="#00D6A0"/>
+  <text x="128" y="106" fill="#F5F5F7" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="14" font-weight="600" letter-spacing="0.06em">MIT OPEN SOURCE · 132 TEMPLATES · $0 API</text>
+
+  <!-- Emblem + Wordmark -->
+  <rect x="88" y="162" width="96" height="96" rx="24" fill="#111116" stroke="rgba(245,245,247,0.2)" stroke-width="2"/>
+  <path d="M108 182H127V190H116V230H127V238H108C105.791 238 104 236.209 104 234V186C104 183.791 105.791 182 108 182Z" fill="url(#spMetal)"/>
+  <path d="M164 182H145V190H156V230H145V238H164C166.209 238 168 236.209 168 234V186C168 183.791 166.209 182 164 182Z" fill="url(#spMetal)" opacity="0.72"/>
+  <path d="M126 196.5C126 194.2 128.5 192.8 130.5 194L150.2 206.3C152 207.4 152 210.1 150.2 211.2L130.5 223.5C128.5 224.7 126 223.3 126 221V196.5Z" fill="#FFFFFF"/>
+
+  <text x="208" y="232" fill="#F5F5F7" font-size="84" letter-spacing="-0.03em">
+    <tspan font-family="'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="700">Scene</tspan><tspan font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-weight="400" fill="#E4E4E7" dx="4">Code</tspan>
+  </text>
+
+  <!-- Positioning & Tagline -->
+  <text x="88" y="328" fill="#F5F5F7" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="38" font-weight="600" letter-spacing="-0.02em">100+ iconic YouTube animation styles. Recreated in code.</text>
+  <text x="88" y="382" fill="#A1A1AA" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="22" font-weight="400">Deterministic 2D &amp; 3D animation templates for AI coding agents — Three.js, WebGL &amp; Canvas.</text>
+
+  <!-- Specs Strip -->
+  <rect x="88" y="438" width="1024" height="72" rx="14" fill="#111116" stroke="rgba(245,245,247,0.1)" stroke-width="1.5"/>
+  <text x="120" y="481" fill="#F5F5F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600">16:9 &amp; 9:16 NATIVE</text>
+  <text x="355" y="481" fill="#8B5CF6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">·</text>
+  <text x="385" y="481" fill="#F59E0B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600">READCHECK QA</text>
+  <text x="555" y="481" fill="#8B5CF6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">·</text>
+  <text x="585" y="481" fill="#00D6A0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600">-14 LUFS + TTS</text>
+  <text x="775" y="481" fill="#8B5CF6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">·</text>
+  <text x="805" y="481" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">THREE.JS + CANVAS</text>
+
+  <!-- Footer -->
+  <text x="88" y="564" fill="#A1A1AA" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="26">Code it. Animate it. Tell stories.</text>
+  <text x="1112" y="564" text-anchor="end" fill="#F5F5F7" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="20" font-weight="600">scenecode.in · @scenecode.in</text>
+</svg>
